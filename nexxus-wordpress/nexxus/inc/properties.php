@@ -104,26 +104,39 @@ add_action( 'init', 'nexxus_register_properties' );
  */
 function nexxus_asset_type_terms() {
 	return array(
-		'suelo'   => 'Suelo',
-		'naves'   => 'Naves',
-		'retail'  => 'Retail',
-		'hoteles' => 'Hoteles',
+		'logistico'         => 'Logístico e industrial',
+		'naves'             => 'Naves',
+		'retail'            => 'Retail y terciario',
+		'hoteles'           => 'Hoteles',
+		'edificios'         => 'Edificios singulares',
+		'datacenter'        => 'Data centers',
+		'suelo-residencial' => 'Suelo residencial y sociosanitario',
+		'patrimonial'       => 'Inversión patrimonial',
 	);
 }
 
 /**
- * Crea los tipos de activo que falten.
+ * Crea o renombra los tipos de activo (una vez por versión de la lista).
  */
 function nexxus_seed_asset_types() {
-	if ( (int) get_option( 'nexxus_tipo_activo_seeded' ) >= count( nexxus_asset_type_terms() ) ) {
+	$version = 2;
+	// El tipo genérico «Suelo» de la primera versión se sustituye por los de la lista, si está vacío.
+	$old = get_term_by( 'slug', 'suelo', 'nexxus_tipo_activo' );
+	if ( $old && 0 === (int) $old->count ) {
+		wp_delete_term( $old->term_id, 'nexxus_tipo_activo' );
+	}
+	if ( (int) get_option( 'nexxus_tipo_activo_seeded' ) >= $version + 100 ) {
 		return;
 	}
 	foreach ( nexxus_asset_type_terms() as $slug => $name ) {
-		if ( ! term_exists( $slug, 'nexxus_tipo_activo' ) ) {
+		$term = get_term_by( 'slug', $slug, 'nexxus_tipo_activo' );
+		if ( ! $term ) {
 			wp_insert_term( $name, 'nexxus_tipo_activo', array( 'slug' => $slug ) );
+		} elseif ( $term->name !== $name ) {
+			wp_update_term( $term->term_id, 'nexxus_tipo_activo', array( 'name' => $name ) );
 		}
 	}
-	update_option( 'nexxus_tipo_activo_seeded', count( nexxus_asset_type_terms() ) );
+	update_option( 'nexxus_tipo_activo_seeded', $version + 100 );
 }
 add_action( 'admin_init', 'nexxus_seed_asset_types' );
 
@@ -367,6 +380,19 @@ function nexxus_asset_data( $post ) {
 	$terms        = get_the_terms( $id, 'nexxus_tipo_activo' );
 	$data['type'] = ( $terms && ! is_wp_error( $terms ) ) ? $terms[0] : null;
 	return $data;
+}
+
+/**
+ * Recuadro para activos sin fotografía: cifra principal y símbolo de NEXXUS.
+ */
+function nexxus_asset_placeholder( $data ) {
+	$out = '<span class="asset__ph">';
+	if ( $data['figures'] ) {
+		$out .= '<span class="asset__ph-fig">' . esc_html( $data['figures'][0][0] ) . '</span>';
+		$out .= '<span class="asset__ph-lab">' . esc_html( $data['figures'][0][1] ) . '</span>';
+	}
+	$out .= '</span>' . nexxus_isotipo( 'isotipo asset__ph-x' );
+	return $out;
 }
 
 /**

@@ -74,11 +74,11 @@ $nexxus_sell = nexxus_sell_url();
 					$nexxus_link = get_permalink( $nexxus_a );
 					?>
 					<article class="asset" data-type="<?php echo esc_attr( $nexxus_slug ); ?>">
-						<a class="asset__img<?php echo has_post_thumbnail( $nexxus_a ) ? '' : ' asset__img--empty'; ?>" href="<?php echo esc_url( $nexxus_link ); ?>" tabindex="-1" aria-hidden="true">
+						<a class="asset__img<?php echo has_post_thumbnail( $nexxus_a ) ? '' : ' asset__img--empty asset__img--' . esc_attr( $nexxus_d['type'] ? $nexxus_d['type']->slug : 'x' ); ?>" href="<?php echo esc_url( $nexxus_link ); ?>" tabindex="-1" aria-hidden="true">
 							<?php if ( has_post_thumbnail( $nexxus_a ) ) : ?>
 								<?php echo get_the_post_thumbnail( $nexxus_a, 'nexxus-card', array( 'loading' => 'lazy', 'alt' => '' ) ); ?>
 							<?php else : ?>
-								<?php echo nexxus_isotipo(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+								<?php echo nexxus_asset_placeholder( $nexxus_d ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 							<?php endif; ?>
 							<?php if ( $nexxus_d['type'] ) : ?>
 								<span class="asset__type"><?php echo esc_html( $nexxus_d['type']->name ); ?></span>
@@ -93,7 +93,7 @@ $nexxus_sell = nexxus_sell_url();
 						<h3><a class="project__link" href="<?php echo esc_url( $nexxus_link ); ?>"><?php echo esc_html( get_the_title( $nexxus_a ) ); ?></a></h3>
 						<?php if ( $nexxus_d['figures'] ) : ?>
 							<dl class="asset__figs">
-								<?php foreach ( array_slice( $nexxus_d['figures'], 0, 2 ) as $nexxus_f ) : ?>
+								<?php foreach ( array_slice( $nexxus_d['figures'], ( has_post_thumbnail( $nexxus_a ) || count( $nexxus_d['figures'] ) < 2 ) ? 0 : 1, 2 ) as $nexxus_f ) : ?>
 									<div>
 										<dt><?php echo esc_html( $nexxus_f[1] ); ?></dt>
 										<dd><?php echo esc_html( $nexxus_f[0] ); ?></dd>

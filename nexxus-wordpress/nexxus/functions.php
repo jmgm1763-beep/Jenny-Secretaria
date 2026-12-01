@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'NEXXUS_VERSION', '1.10.1' );
+define( 'NEXXUS_VERSION', '1.11.0' );
 
 require get_template_directory() . '/inc/content.php';
 require get_template_directory() . '/inc/illustrations.php';
@@ -17,6 +17,7 @@ require get_template_directory() . '/inc/icons.php';
 require get_template_directory() . '/inc/projects.php';
 require get_template_directory() . '/inc/contact-form.php';
 require get_template_directory() . '/inc/properties.php';
+require get_template_directory() . '/inc/properties-import.php';
 
 /**
  * Configuración básica del tema.

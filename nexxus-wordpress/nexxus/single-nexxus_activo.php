@@ -180,11 +180,11 @@ while ( have_posts() ) :
 					<?php foreach ( $nexxus_others as $nexxus_a ) : ?>
 						<?php $nexxus_od = nexxus_asset_data( $nexxus_a ); ?>
 						<article class="asset">
-							<a class="asset__img<?php echo has_post_thumbnail( $nexxus_a ) ? '' : ' asset__img--empty'; ?>" href="<?php echo esc_url( get_permalink( $nexxus_a ) ); ?>" tabindex="-1" aria-hidden="true">
+							<a class="asset__img<?php echo has_post_thumbnail( $nexxus_a ) ? '' : ' asset__img--empty asset__img--' . esc_attr( $nexxus_od['type'] ? $nexxus_od['type']->slug : 'x' ); ?>" href="<?php echo esc_url( get_permalink( $nexxus_a ) ); ?>" tabindex="-1" aria-hidden="true">
 								<?php if ( has_post_thumbnail( $nexxus_a ) ) : ?>
 									<?php echo get_the_post_thumbnail( $nexxus_a, 'nexxus-card', array( 'loading' => 'lazy', 'alt' => '' ) ); ?>
 								<?php else : ?>
-									<?php echo nexxus_isotipo(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+									<?php echo nexxus_asset_placeholder( $nexxus_od ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 								<?php endif; ?>
 								<?php if ( $nexxus_od['type'] ) : ?>
 									<span class="asset__type"><?php echo esc_html( $nexxus_od['type']->name ); ?></span>

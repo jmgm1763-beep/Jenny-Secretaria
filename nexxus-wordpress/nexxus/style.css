@@ -3,7 +3,7 @@ Theme Name: NEXXUS
 Theme URI: https://github.com/jmgm1763-beep/jenny-secretaria
 Author: Josep M. González · Consultor Inmobiliario
 Description: Web corporativa de NEXXUS · Real Estate y construcción industrializada. Página única construida a partir del Dossier Corporativo (Ed. 01) y del Manual de Identidad v1.0: azul noche, acentos en azul tecnológico, tipografía Montserrat y esquemas técnicos vectoriales. Incluye formulario de contacto propio, sin plugins ni llamadas a servicios externos.
-Version: 1.10.1
+Version: 1.11.0
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
@@ -1291,6 +1291,22 @@ h2 { font-size: clamp(2rem, 4.2vw, 3.375rem); letter-spacing: -.025em; line-heig
 	.afigs > div, .afigs > div + div { padding: 20px 12px 20px 0; border-right: 0; border-bottom: 1px solid var(--rule-dark); }
 	.afigs > div:nth-child(even) { padding-left: 16px; border-left: 1px solid var(--rule-dark); }
 }
+
+/* ---------- v1.11 · Properties: recuadros sin fotografía ---------- */
+.asset__img--empty { display: flex; align-items: flex-end; padding: 22px; background:
+	linear-gradient(135deg, rgba(0, 174, 239, .16), rgba(0, 174, 239, 0) 60%),
+	repeating-linear-gradient(0deg, rgba(192, 198, 212, .07) 0 1px, transparent 1px 28px),
+	repeating-linear-gradient(90deg, rgba(192, 198, 212, .07) 0 1px, transparent 1px 28px),
+	var(--navy); color: var(--white); }
+.asset__img--logistico { background-color: #0A2A4D; }
+.asset__img--retail, .asset__img--edificios { background-color: #0F3358; }
+.asset__img--hoteles, .asset__img--suelo-residencial { background-color: #08223F; }
+.asset__img--datacenter, .asset__img--patrimonial { background-color: #031329; }
+.asset__img { text-decoration: none; }
+.asset__ph { display: grid; gap: 4px; }
+.asset__ph-fig { font-size: clamp(1.75rem, 2.6vw, 2.5rem); font-weight: 800; line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.asset__ph-lab { color: var(--silver); font-size: .6875rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.asset__img--empty .asset__ph-x { position: absolute; right: 22px; bottom: 22px; width: 34px; opacity: .55; }
 
 /* ---------- Aparición suave (solo con JavaScript y sin preferencia de movimiento reducido) ---------- */
 @media (prefers-reduced-motion: no-preference) {
