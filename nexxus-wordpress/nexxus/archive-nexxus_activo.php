@@ -47,7 +47,13 @@ $nexxus_sell = nexxus_sell_url();
 		<div class="section__head section__head--row">
 			<div>
 				<p class="eyebrow">Catálogo</p>
-				<h2 id="catalogo-t"><?php echo esc_html( count( $nexxus_assets ) ); ?> <?php echo 1 === count( $nexxus_assets ) ? 'activo disponible.' : 'activos disponibles.'; ?></h2>
+				<h2 id="catalogo-t">
+					<?php if ( ! $nexxus_assets ) : ?>
+						Próximamente.
+					<?php else : ?>
+						<?php echo esc_html( count( $nexxus_assets ) ); ?> <?php echo 1 === count( $nexxus_assets ) ? 'activo disponible.' : 'activos disponibles.'; ?>
+					<?php endif; ?>
+				</h2>
 			</div>
 			<?php if ( count( $nexxus_types ) > 1 ) : ?>
 				<div class="pfilter" role="group" aria-label="Filtrar por tipo de activo" data-filter-target="#catalogo .asset">
