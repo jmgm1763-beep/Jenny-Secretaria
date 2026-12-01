@@ -58,6 +58,16 @@ Sección de coinversión con explicación, pasos y formulario propio de solicitu
 - Las solicitudes llegan con el asunto «NEXXUS Advisor · Club Deal · Solicitud de …».
 - Revise los textos con su asesor legal antes de publicarlos: la captación de inversores está regulada.
 
+## NEXXUS Properties: catálogo de activos fuera de mercado (desde la versión 1.10)
+
+- El catálogo está en **/properties/** y cada activo en **/properties/nombre-del-activo/**. El enlace «Properties» aparece en el menú en cuanto hay un activo publicado y autorizado.
+- Los activos se gestionan en el escritorio, menú **Properties → Añadir activo**: título, texto breve, fotografía del activo (columna derecha), tipo (Suelo, Naves, Retail, Hoteles) y la caja **Ficha ciega** (referencia, zona aproximada, etiqueta, operación, hasta 4 cifras clave y documentación disponible tras la NDA).
+- **Ficha ciega**: no ponga precio, propietario, dirección exacta ni fotos con rótulos reconocibles. Eso va en el dossier.
+- **Difusión**: un activo solo se ve en la web si tiene marcada la casilla «Difusión autorizada por la propiedad». Sin ella queda oculto aunque esté publicado (la columna «Difusión» del listado lo indica). En activos de terceros, márquela solo con autorización por escrito.
+- **Solicitar dossier**: cada ficha tiene un formulario con aceptación de la NDA (obligatoria), privacidad (obligatoria) y comunicaciones comerciales (opcional y desmarcada). Llega un correo y queda guardada la prueba en **Properties → Solicitudes de dossier** (fecha, textos aceptados y si quiere comunicaciones).
+- **Personalizar → NEXXUS · Properties**: titular e introducción del catálogo, enlace al PDF de la NDA, correo que recibe las solicitudes y enlace a la página «Vender o alquilar mi activo».
+- Los enlaces /properties/ se activan solos al instalar la versión. Si diera «página no encontrada», vaya a Ajustes → Enlaces permanentes y pulse Guardar.
+
 ## Antes de publicar
 
 - **Textos legales.** Al activar el tema se crean dos páginas en **borrador**: «Aviso legal» y «Política de privacidad». Son un punto de partida con los datos del titular; revíselas con su asesor legal y publíquelas. En cuanto estén publicadas, el enlace aparece solo en el pie y en el formulario.

@@ -3,7 +3,7 @@ Theme Name: NEXXUS
 Theme URI: https://github.com/jmgm1763-beep/jenny-secretaria
 Author: Josep M. González · Consultor Inmobiliario
 Description: Web corporativa de NEXXUS · Real Estate y construcción industrializada. Página única construida a partir del Dossier Corporativo (Ed. 01) y del Manual de Identidad v1.0: azul noche, acentos en azul tecnológico, tipografía Montserrat y esquemas técnicos vectoriales. Incluye formulario de contacto propio, sin plugins ni llamadas a servicios externos.
-Version: 1.9.1
+Version: 1.10.0
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
@@ -1218,6 +1218,78 @@ h2 { font-size: clamp(2rem, 4.2vw, 3.375rem); letter-spacing: -.025em; line-heig
 }
 @media (max-width: 720px) {
 	.hero--photo::before { background: linear-gradient(0deg, rgba(11, 42, 74, .94) 0%, rgba(15, 51, 88, .70) 55%, rgba(15, 51, 88, .42) 100%); }
+}
+
+/* ---------- v1.10 · NEXXUS Properties: catálogo y fichas ciegas ---------- */
+.site-nav .site-nav__props a { color: var(--cyan); }
+.site-nav .site-nav__props a[aria-current="page"] { color: var(--white); box-shadow: inset 0 -2px var(--cyan); }
+.props-hero .phero__in { padding-block: clamp(56px, 8vw, 120px) clamp(48px, 6vw, 88px); }
+.props-hero h1 { max-width: 16ch; }
+.props-hero .phero__lead { max-width: 60ch; }
+.props-steps { display: flex; flex-wrap: wrap; gap: 12px 32px; margin: clamp(32px, 4vw, 48px) 0 0; padding: 24px 0 0; list-style: none; border-top: 1px solid var(--rule-dark); color: var(--silver); font-size: .9375rem; font-weight: 600; }
+.props-steps span { margin-right: 8px; color: var(--cyan); font-size: .75rem; font-weight: 700; letter-spacing: .12em; }
+
+.props .section__head--row { align-items: end; }
+.assets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px 28px; }
+.asset { display: flex; flex-direction: column; }
+.asset[hidden] { display: none; }
+.asset__img { position: relative; display: block; aspect-ratio: 4 / 3; margin-bottom: 18px; overflow: hidden; background: var(--navy); }
+.asset__img img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+.asset:hover .asset__img img { transform: scale(1.04); }
+.asset__img--empty { display: grid; place-items: center; }
+.asset__img--empty .isotipo { width: 56px; opacity: .45; }
+.asset__type, .asset__tag { position: absolute; top: 14px; padding: 6px 12px; font-size: .625rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.asset__type { left: 14px; background: var(--white); color: var(--navy); }
+.asset__tag { right: 14px; background: var(--cyan); color: var(--deep); }
+.asset__meta { margin: 0 0 8px; color: var(--ink-soft); font-size: .6875rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.asset h3 { font-size: 1.25rem; font-weight: 800; line-height: 1.2; letter-spacing: -.01em; }
+.asset__figs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 18px 0 0; padding: 14px 0; border-block: 1px solid var(--rule); }
+.asset__figs dt { color: var(--ink-soft); font-size: .6875rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.asset__figs dd { margin: 2px 0 0; font-size: 1.125rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.asset__foot { margin: 12px 0 0; color: var(--ink-soft); font-size: .8125rem; font-weight: 600; }
+
+.props-empty { display: grid; justify-items: start; gap: 20px; max-width: 560px; padding: clamp(32px, 5vw, 56px); background: var(--navy); color: var(--white); }
+.props-empty .isotipo { width: 48px; opacity: .6; }
+.props-empty p { margin: 0; color: var(--silver); font-size: 1.0625rem; }
+
+.props-cta__in { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px 64px; align-items: end; }
+.props-cta .lead { max-width: 54ch; margin-top: 20px; color: var(--silver); }
+.props-cta__btns { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.afigs-band { background: var(--deep); color: var(--white); border-top: 1px solid var(--rule-dark); }
+.afigs { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); margin-block: 0; }
+.afigs > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 6px; padding: 28px 24px 28px 0; border-right: 1px solid var(--rule-dark); }
+.afigs > div + div { padding-left: 24px; }
+.afigs > div:last-child { border-right: 0; }
+.afigs dt { color: var(--silver); font-size: .6875rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.afigs dd { margin: 0; font-size: clamp(1.375rem, 2.4vw, 1.875rem); font-weight: 800; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.afigs > div:last-child dd { color: var(--cyan); }
+
+.aficha__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: clamp(40px, 6vw, 96px); align-items: start; padding-block: clamp(48px, 7vw, 104px); }
+.aficha__main .eyebrow { color: var(--ink-soft); }
+.adocs { margin-top: clamp(32px, 4vw, 48px); padding: 28px; background: var(--tint); border-left: 3px solid var(--cyan); }
+.adocs__t { margin: 0 0 14px; font-size: 1.125rem; font-weight: 800; letter-spacing: -.005em; }
+.adocs ul { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.adocs li { position: relative; padding-left: 26px; font-weight: 600; }
+.adocs li::before { content: ""; position: absolute; left: 2px; top: .45em; width: 10px; height: 6px; border-left: 2px solid var(--cyan); border-bottom: 2px solid var(--cyan); transform: rotate(-45deg); }
+.anote { margin: 28px 0 0; color: var(--ink-soft); font-size: .8125rem; line-height: 1.55; max-width: 70ch; }
+.aficha__side { position: sticky; top: calc(var(--header-h) + 24px); scroll-margin-top: calc(var(--header-h) + 24px); }
+.dossier__form { grid-template-columns: 1fr; color: var(--white); }
+.dossier__intro { grid-column: 1 / -1; margin: 0; color: var(--silver); font-size: .9375rem; }
+
+@media (max-width: 1100px) {
+	.aficha__grid { grid-template-columns: 1fr; }
+	.aficha__side { position: static; }
+}
+@media (max-width: 960px) {
+	.assets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.props-cta__in { grid-template-columns: 1fr; align-items: start; }
+}
+@media (max-width: 720px) {
+	.assets { grid-template-columns: 1fr; }
+	.afigs { grid-template-columns: 1fr 1fr; }
+	.afigs > div, .afigs > div + div { padding: 20px 12px 20px 0; border-right: 0; border-bottom: 1px solid var(--rule-dark); }
+	.afigs > div:nth-child(even) { padding-left: 16px; border-left: 1px solid var(--rule-dark); }
 }
 
 /* ---------- Aparición suave (solo con JavaScript y sin preferencia de movimiento reducido) ---------- */

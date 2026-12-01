@@ -9,13 +9,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'NEXXUS_VERSION', '1.9.1' );
+define( 'NEXXUS_VERSION', '1.10.0' );
 
 require get_template_directory() . '/inc/content.php';
 require get_template_directory() . '/inc/illustrations.php';
 require get_template_directory() . '/inc/icons.php';
 require get_template_directory() . '/inc/projects.php';
 require get_template_directory() . '/inc/contact-form.php';
+require get_template_directory() . '/inc/properties.php';
 
 /**
  * Configuración básica del tema.
@@ -310,6 +311,40 @@ function nexxus_customize( $wp_customize ) {
 			'nexxus_' . $key,
 			array(
 				'section' => 'nexxus_club',
+				'label'   => $f[0],
+				'type'    => $f[1],
+			)
+		);
+	}
+
+	// NEXXUS Properties.
+	$wp_customize->add_section(
+		'nexxus_props',
+		array(
+			'title'       => 'NEXXUS · Properties',
+			'description' => 'Catálogo de activos fuera de mercado (/properties/). Los activos se gestionan en el menú Properties del escritorio.',
+			'priority'    => 35,
+		)
+	);
+	$nexxus_props_fields = array(
+		'props_title'     => array( 'Titular del catálogo', 'text', 'sanitize_text_field', 'Activos fuera de mercado.' ),
+		'props_text'      => array( 'Introducción', 'textarea', 'sanitize_textarea_field', 'Una selección de suelos, naves y edificios que no están en los portales. Cada ficha muestra lo esencial, sin precio ni propietario. El dossier completo se envía a inversores validados, tras firmar un acuerdo de confidencialidad.' ),
+		'props_nda_url'   => array( 'Enlace al acuerdo de confidencialidad (PDF subido a Medios)', 'url', 'esc_url_raw', '' ),
+		'props_recipient' => array( 'Correo que recibe las solicitudes de dossier (si se deja vacío, el del formulario de contacto)', 'email', 'sanitize_email', '' ),
+		'props_sell_url'  => array( 'Enlace a la página «Vender o alquilar mi activo» (si se deja vacío, /vender-alquilar-activo/ si está publicada)', 'url', 'esc_url_raw', '' ),
+	);
+	foreach ( $nexxus_props_fields as $key => $f ) {
+		$wp_customize->add_setting(
+			'nexxus_' . $key,
+			array(
+				'default'           => $f[3],
+				'sanitize_callback' => $f[2],
+			)
+		);
+		$wp_customize->add_control(
+			'nexxus_' . $key,
+			array(
+				'section' => 'nexxus_props',
 				'label'   => $f[0],
 				'type'    => $f[1],
 			)

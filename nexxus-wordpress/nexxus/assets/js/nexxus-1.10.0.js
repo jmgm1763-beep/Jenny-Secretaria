@@ -128,7 +128,7 @@
 	}
 
 	// Proyectos: filtros combinados por estado y por línea de negocio.
-	var filterBtns = Array.prototype.slice.call(document.querySelectorAll('.pfilter__btn'));
+	var filterBtns = Array.prototype.slice.call(document.querySelectorAll('.pfilter__btn[data-group]'));
 	var filterState = { status: 'todos', line: 'todos' };
 	filterBtns.forEach(function (btn) {
 		btn.addEventListener('click', function () {
@@ -144,6 +144,23 @@
 				var okStatus = filterState.status === 'todos' || card.getAttribute('data-status') === filterState.status;
 				var okLine = filterState.line === 'todos' || card.getAttribute('data-line') === filterState.line;
 				card.hidden = !(okStatus && okLine);
+				card.classList.add('is-in');
+			});
+		});
+	});
+
+	// NEXXUS Properties: filtro por tipo de activo.
+	var assetBtns = Array.prototype.slice.call(document.querySelectorAll('#catalogo .pfilter__btn'));
+	assetBtns.forEach(function (btn) {
+		btn.addEventListener('click', function () {
+			var type = btn.getAttribute('data-filter');
+			assetBtns.forEach(function (b) {
+				var on = b === btn;
+				b.classList.toggle('is-on', on);
+				b.setAttribute('aria-pressed', on ? 'true' : 'false');
+			});
+			document.querySelectorAll('#catalogo .asset').forEach(function (card) {
+				card.hidden = !(type === '*' || card.getAttribute('data-type') === type);
 				card.classList.add('is-in');
 			});
 		});
