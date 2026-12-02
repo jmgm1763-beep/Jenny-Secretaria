@@ -3,7 +3,7 @@ Theme Name: NEXXUS
 Theme URI: https://github.com/jmgm1763-beep/jenny-secretaria
 Author: Josep M. González · Consultor Inmobiliario
 Description: Web corporativa de NEXXUS · Real Estate y construcción industrializada. Página única construida a partir del Dossier Corporativo (Ed. 01) y del Manual de Identidad v1.0: azul noche, acentos en azul tecnológico, tipografía Montserrat y esquemas técnicos vectoriales. Incluye formulario de contacto propio, sin plugins ni llamadas a servicios externos.
-Version: 1.11.0
+Version: 1.12.0
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
@@ -1413,4 +1413,75 @@ h2 { font-size: clamp(2rem, 4.2vw, 3.375rem); letter-spacing: -.025em; line-heig
 	.contact__form .btn { justify-self: stretch; }
 	.hero__actions .btn { flex: 1 1 100%; }
 	.site-footer__in { grid-template-columns: 1fr; gap: 32px; }
+}
+
+/* ---------- v1.12 · Club Deal: oportunidades de inversión ---------- */
+.opcard__kind { margin: 6px 0 0; color: var(--ink-soft); font-size: .875rem; font-weight: 600; }
+.opcard--cierre .asset__type { background: var(--cyan); color: var(--deep); }
+.opcard--cerrada { opacity: .7; }
+.opcard--cerrada .asset__type { background: var(--silver); }
+.opbar { height: 4px; margin-top: 16px; background: var(--rule); overflow: hidden; }
+.opbar span { display: block; height: 100%; background: var(--cyan); }
+.opbar + .asset__foot { margin-top: 8px; }
+.opterms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0 0 32px; border-block: 1px solid var(--rule); }
+.opterms > div { padding: 18px 16px 18px 0; }
+.opterms > div + div { padding-left: 16px; border-left: 1px solid var(--rule); }
+.opterms dt { color: var(--ink-soft); font-size: .6875rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.opterms dd { margin: 4px 0 0; font-size: 1.0625rem; font-weight: 800; }
+.opprog { margin: 0 0 32px; }
+.opprog p { margin: 0 0 8px; font-size: .9375rem; }
+.opprog .opbar { height: 6px; margin: 0; }
+.opgal { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; margin-top: 32px; }
+.opgal a { display: block; aspect-ratio: 4 / 3; overflow: hidden; background: var(--navy); }
+.opgal img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+.opgal a:hover img { transform: scale(1.04); }
+.club__legal--light { color: var(--ink-soft); border-top-color: var(--rule); opacity: 1; }
+.club__ops { margin-top: clamp(56px, 7vw, 96px); padding-top: clamp(40px, 5vw, 64px); border-top: 1px solid var(--rule-dark); }
+.club__ops-t { font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 800; letter-spacing: -.02em; line-height: 1.15; }
+.club__ops .section__head { margin-bottom: clamp(28px, 4vw, 44px); }
+.club__ops .asset__meta, .club__ops .asset__figs dt, .club__ops .asset__foot, .club__ops .opcard__kind { color: var(--silver); }
+.club__ops .asset__figs { border-color: var(--rule-dark); }
+.club__ops .opbar { background: var(--rule-dark); }
+.club__ops h3 a { color: var(--white); }
+@media (max-width: 720px) {
+	.opterms { grid-template-columns: 1fr; }
+	.opterms > div, .opterms > div + div { padding: 14px 0; border-left: 0; }
+	.opterms > div + div { border-top: 1px solid var(--rule); }
+}
+
+/* ---------- v1.12 · Destacado flotante en portada ---------- */
+.promo { position: fixed; right: 24px; bottom: 24px; z-index: 60; width: min(360px, calc(100vw - 32px)); background: var(--white); color: var(--navy); box-shadow: 0 18px 48px rgba(3, 19, 41, .28); border-top: 3px solid var(--cyan); }
+.promo[hidden] { display: none; }
+.promo.is-in { animation: promoIn .45s ease both; }
+.promo__close { position: absolute; top: 8px; right: 8px; z-index: 2; width: 32px; height: 32px; border: 0; border-radius: 50%; background: rgba(3, 19, 41, .72); color: var(--white); font: 700 1.125rem/1 var(--font); cursor: pointer; }
+.promo__close:hover, .promo__close:focus-visible { background: var(--cyan); color: var(--deep); }
+.promo__item { display: block; color: inherit; text-decoration: none; }
+.promo__item[hidden] { display: none; }
+.promo__img { display: block; aspect-ratio: 16 / 9; overflow: hidden; background: var(--navy); }
+.promo__img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.promo__img--empty { display: grid; place-items: center; background: linear-gradient(135deg, var(--navy), var(--deep)); }
+.promo__img--empty .isotipo { width: 48px; opacity: .5; }
+.promo__body { display: grid; gap: 4px; padding: 16px 20px 18px; }
+.promo__label { color: var(--cyan); font-size: .625rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+.promo__title { font-size: 1.0625rem; font-weight: 800; line-height: 1.25; letter-spacing: -.01em; }
+.promo__meta { color: var(--ink-soft); font-size: .8125rem; font-weight: 600; }
+.promo__figs { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 6px; color: var(--ink-soft); font-size: .75rem; }
+.promo__figs strong { color: var(--navy); font-size: .9375rem; font-weight: 800; }
+.promo__cta { margin-top: 8px; color: var(--navy); font-size: .8125rem; font-weight: 700; }
+.promo__item:hover .promo__cta, .promo__item:focus-visible .promo__cta { color: var(--cyan); }
+.promo__dots { position: absolute; right: 20px; bottom: 20px; display: flex; gap: 6px; }
+.promo__dots span { width: 6px; height: 6px; border-radius: 50%; background: var(--rule); }
+.promo__dots span.is-on { background: var(--cyan); }
+@keyframes promoIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .promo.is-in { animation: none; } }
+@media (max-width: 720px) {
+	.promo { right: 16px; bottom: 16px; left: 16px; width: auto; display: grid; grid-template-columns: 1fr; }
+	.promo__item { display: grid; grid-template-columns: 112px minmax(0, 1fr); }
+	.promo__item[hidden] { display: none; }
+	.promo__img { aspect-ratio: auto; height: 100%; min-height: 112px; }
+	.promo__body { padding: 12px 44px 12px 14px; }
+	.promo__title { font-size: .9375rem; }
+	.promo__figs { display: none; }
+	.promo__close { top: 6px; right: 6px; width: 28px; height: 28px; font-size: 1rem; }
+	.promo__dots { right: 14px; bottom: 12px; }
 }

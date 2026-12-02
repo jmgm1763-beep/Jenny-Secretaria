@@ -312,3 +312,61 @@
 
 	items.forEach(function (el) { io.observe(el); });
 })();
+
+/* Destacado flotante en portada: aparece a los 6 s o al bajar un 30 %, se cierra 7 días. */
+(function () {
+	var box = document.getElementById('nx-promo');
+	if (!box) { return; }
+	var key = 'nxPromo:' + (box.getAttribute('data-key') || '');
+	var WEEK = 7 * 24 * 3600 * 1000;
+	try {
+		var seen = parseInt(window.localStorage.getItem(key) || '0', 10);
+		if (seen && Date.now() - seen < WEEK) { return; }
+	} catch (e) {}
+
+	var items = box.querySelectorAll('.promo__item');
+	var dots = box.querySelectorAll('.promo__dots span');
+	var shown = false, timer = null, rot = null, idx = 0;
+	var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+	function go(n) {
+		items[idx].hidden = true;
+		if (dots[idx]) { dots[idx].classList.remove('is-on'); }
+		idx = (n + items.length) % items.length;
+		items[idx].hidden = false;
+		if (dots[idx]) { dots[idx].classList.add('is-on'); }
+	}
+	function startRot() {
+		if (items.length > 1 && !reduce && !rot) { rot = setInterval(function () { go(idx + 1); }, 7000); }
+	}
+	function stopRot() { clearInterval(rot); rot = null; }
+
+	function show() {
+		if (shown) { return; }
+		shown = true;
+		clearTimeout(timer);
+		window.removeEventListener('scroll', onScroll);
+		box.hidden = false;
+		box.classList.add('is-in');
+		startRot();
+	}
+	function onScroll() {
+		var h = document.documentElement.scrollHeight - window.innerHeight;
+		if (h > 0 && window.scrollY / h > 0.3) { show(); }
+	}
+
+	box.addEventListener('mouseenter', stopRot);
+	box.addEventListener('mouseleave', startRot);
+	box.addEventListener('focusin', stopRot);
+	box.querySelector('.promo__close').addEventListener('click', function () {
+		stopRot();
+		box.hidden = true;
+		try { window.localStorage.setItem(key, String(Date.now())); } catch (e) {}
+	});
+	document.addEventListener('keydown', function (e) {
+		if (e.key === 'Escape' && shown && !box.hidden && box.contains(document.activeElement)) { box.querySelector('.promo__close').click(); }
+	});
+
+	timer = setTimeout(show, 6000);
+	window.addEventListener('scroll', onScroll, { passive: true });
+})();

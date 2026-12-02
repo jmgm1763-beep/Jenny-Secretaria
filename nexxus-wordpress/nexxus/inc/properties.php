@@ -549,7 +549,7 @@ add_action( 'admin_post_nexxus_dossier', 'nexxus_handle_dossier' );
 /**
  * Mensaje tras el envío del formulario de dossier.
  */
-function nexxus_dossier_notice() {
+function nexxus_dossier_notice( $context = 'dossier' ) {
 	if ( empty( $_GET['dossier'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		return;
 	}
@@ -560,6 +560,10 @@ function nexxus_dossier_notice() {
 		'limite' => array( 'ko', 'Ha alcanzado el máximo de envíos por hora. Puede llamarnos directamente.' ),
 		'fallo'  => array( 'ko', 'No hemos podido enviar su solicitud. Por favor, llámenos o escríbanos directamente.' ),
 	);
+	if ( 'club' === $context ) {
+		$messages['ok']    = array( 'ok', 'Gracias. Hemos recibido su solicitud. Validaremos su perfil y le enviaremos las condiciones de la operación por correo.' );
+		$messages['error'] = array( 'ko', 'Revise el formulario: nombre, correo, la lectura del aviso de riesgo y la aceptación de privacidad son obligatorios.' );
+	}
 	if ( ! isset( $messages[ $status ] ) ) {
 		return;
 	}

@@ -448,6 +448,26 @@ $nexxus_status_labels = array(
 			</form>
 		</div>
 
+		<?php $nexxus_ops = function_exists( 'nexxus_get_opportunities' ) ? nexxus_get_opportunities( 3, true ) : array(); ?>
+		<?php if ( $nexxus_ops ) : ?>
+			<div class="club__ops" id="oportunidades-abiertas">
+				<div class="section__head section__head--row">
+					<div>
+						<p class="eyebrow">Club Deal</p>
+						<h3 class="club__ops-t">Oportunidades de inversión abiertas.</h3>
+					</div>
+					<a class="btn btn--sm btn--ghost" href="<?php echo esc_url( nexxus_opportunities_url() ); ?>">Ver todas</a>
+				</div>
+				<div class="assets">
+					<?php
+					foreach ( $nexxus_ops as $nexxus_op ) {
+						echo nexxus_op_card( $nexxus_op ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+					}
+					?>
+				</div>
+			</div>
+		<?php endif; ?>
+
 		<p class="club__legal"><?php echo esc_html( nexxus_opt( 'club_legal' ) ); ?></p>
 	</div>
 </section>

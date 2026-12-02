@@ -69,6 +69,25 @@ Sección de coinversión con explicación, pasos y formulario propio de solicitu
 - **Personalizar → NEXXUS · Properties**: titular e introducción del catálogo, enlace al PDF de la NDA, correo que recibe las solicitudes y enlace a la página «Vender o alquilar mi activo».
 - Los enlaces /properties/ se activan solos al instalar la versión. Si diera «página no encontrada», vaya a Ajustes → Enlaces permanentes y pulse Guardar.
 
+## Club Deal: oportunidades, destacado en portada y alta automática (desde la versión 1.12)
+
+**Oportunidades de inversión.** Nuevo menú *Club Deal* en el escritorio. Cada oportunidad tiene ficha propia (`/club-deal/…`) con estado (abierta, próximamente, en cierre, cerrada), cifras clave, ticket mínimo, plazo, porcentaje comprometido opcional, galería y un formulario de solicitud con aviso de riesgo obligatorio. Las tres primeras abiertas aparecen en la sección Club Deal de la portada. Solo se ven en la web las marcadas en *Publicación → Publicar en la web*. La rentabilidad y el precio no se publican: se envían en privado a inversores validados. Las solicitudes llegan al correo del Club Deal y quedan en *Solicitudes*.
+
+**Oportunidades iniciales.** En *Club Deal → Sincronizar (Sheets)* el botón *Crear oportunidades iniciales* da de alta Favaret (CD-AMP-01, con sus imágenes) y las naves adosadas de Amposta (CD-AMP-02). Revise los textos y complete ticket, plazo e inversión.
+
+**Destacado flotante en portada.** En cualquier activo u oportunidad, la casilla *Destacar en portada* (con fechas *Desde/Hasta* opcionales) lo muestra en una tarjeta discreta abajo a la derecha. Aparece a los 6 segundos o al bajar por la página, rota si hay varios y, si el visitante la cierra, no vuelve a verla en 7 días. Se desactiva por completo en *Personalizar → Líneas de negocio → Mostrar destacado flotante en portada*.
+
+**Alta automática desde Google Sheets.** Activos y oportunidades se gestionan en dos hojas de cálculo (una fila por ficha). La web las lee cada hora y crea, actualiza u oculta las fichas:
+
+1. En la hoja: *Archivo → Compartir → Publicar en la web*, elija la pestaña y el formato *CSV*, y copie el enlace.
+2. En WordPress: *Properties → Sincronizar (Sheets)*, pegue los enlaces y pulse *Guardar y sincronizar ahora*.
+3. A partir de ahí basta con editar la hoja. Para retirar una ficha, ponga *No* en *publicar* (las filas borradas no se eliminan de la web).
+
+Columnas de **activos**: `referencia`, `publicar` (Sí/No), `tipo`, `titulo`, `zona`, `operacion`, `etiqueta`, `cifra1`…`cifra4`, `etiqueta1`…`etiqueta4`, `descripcion`, `documentacion` (separada por «;»), `fotos`, `destacar`, `desde`, `hasta`, `orden`.
+Columnas de **oportunidades**: `referencia`, `publicar`, `estado`, `titulo`, `tipologia`, `zona`, `inversion`, `ticket`, `plazo`, `comprometido`, `cifra1`…`cifra4`, `etiqueta1`…`etiqueta4`, `descripcion`, `fotos`, `destacar`, `desde`, `hasta`, `orden`.
+
+En `fotos` ponga enlaces de Drive (compartidos como «cualquiera con el enlace») separados por espacios: la primera es la imagen principal y el resto la galería. Se descargan una sola vez. **El enlace publicado es público**: ponga en esas pestañas solo datos de ficha ciega y guarde precios, propietarios y direcciones en otra pestaña que no publique.
+
 ## Antes de publicar
 
 - **Textos legales.** Al activar el tema se crean dos páginas en **borrador**: «Aviso legal» y «Política de privacidad». Son un punto de partida con los datos del titular; revíselas con su asesor legal y publíquelas. En cuanto estén publicadas, el enlace aparece solo en el pie y en el formulario.

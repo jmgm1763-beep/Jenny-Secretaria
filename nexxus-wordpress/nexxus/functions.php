@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'NEXXUS_VERSION', '1.11.0' );
+define( 'NEXXUS_VERSION', '1.12.0' );
 
 require get_template_directory() . '/inc/content.php';
 require get_template_directory() . '/inc/illustrations.php';
@@ -18,6 +18,12 @@ require get_template_directory() . '/inc/projects.php';
 require get_template_directory() . '/inc/contact-form.php';
 require get_template_directory() . '/inc/properties.php';
 require get_template_directory() . '/inc/properties-import.php';
+require get_template_directory() . '/inc/opportunities.php';
+require get_template_directory() . '/inc/featured.php';
+require get_template_directory() . '/inc/sync.php';
+if ( file_exists( get_template_directory() . '/inc/opportunities-seed.php' ) ) {
+	require get_template_directory() . '/inc/opportunities-seed.php';
+}
 
 /**
  * Configuración básica del tema.
@@ -418,6 +424,23 @@ function nexxus_customize( $wp_customize ) {
 			)
 		);
 	}
+
+	$wp_customize->add_setting(
+		'nexxus_promo_show',
+		array(
+			'default'           => true,
+			'sanitize_callback' => 'wp_validate_boolean',
+		)
+	);
+	$wp_customize->add_control(
+		'nexxus_promo_show',
+		array(
+			'section'     => 'nexxus_lineas',
+			'label'       => 'Mostrar destacado flotante en portada',
+			'description' => 'Tarjeta discreta con los activos u oportunidades marcados como «Destacar en portada».',
+			'type'        => 'checkbox',
+		)
+	);
 
 	$defaults = nexxus_defaults();
 	foreach ( $fields as $key => $f ) {

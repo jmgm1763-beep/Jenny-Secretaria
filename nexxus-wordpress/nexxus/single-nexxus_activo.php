@@ -68,6 +68,17 @@ while ( have_posts() ) :
 					<?php the_content(); ?>
 				</div>
 
+				<?php $nexxus_gal = array_filter( array_map( 'absint', explode( ',', (string) get_post_meta( get_the_ID(), '_nexxus_a_galeria', true ) ) ) ); ?>
+				<?php if ( $nexxus_gal ) : ?>
+					<div class="opgal">
+						<?php foreach ( $nexxus_gal as $nexxus_img ) : ?>
+							<a class="zoom" href="<?php echo esc_url( wp_get_attachment_image_url( $nexxus_img, 'full' ) ); ?>" data-caption="<?php echo esc_attr( get_the_title() ); ?>" aria-label="Ampliar imagen">
+								<?php echo wp_get_attachment_image( $nexxus_img, 'nexxus-card', false, array( 'loading' => 'lazy', 'alt' => '' ) ); ?>
+							</a>
+						<?php endforeach; ?>
+					</div>
+				<?php endif; ?>
+
 				<?php if ( $nexxus_d['docs'] ) : ?>
 					<div class="adocs">
 						<h2 class="adocs__t">Documentación disponible tras la NDA</h2>
