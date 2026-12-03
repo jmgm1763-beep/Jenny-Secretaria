@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'NEXXUS_VERSION', '1.12.0' );
+define( 'NEXXUS_VERSION', '1.12.1' );
 
 require get_template_directory() . '/inc/content.php';
 require get_template_directory() . '/inc/illustrations.php';
@@ -24,6 +24,29 @@ require get_template_directory() . '/inc/sync.php';
 if ( file_exists( get_template_directory() . '/inc/opportunities-seed.php' ) ) {
 	require get_template_directory() . '/inc/opportunities-seed.php';
 }
+
+/**
+ * Dominios antiguos: redirige cualquier dirección de nexxusadvirsor.com
+ * (con errata) a la misma página en el dominio principal.
+ */
+function nexxus_legacy_domain_redirect() {
+	if ( defined( 'WP_CLI' ) || wp_doing_cron() || empty( $_SERVER['HTTP_HOST'] ) ) {
+		return;
+	}
+	$host   = strtolower( preg_replace( '/:\d+$/', '', sanitize_text_field( wp_unslash( $_SERVER['HTTP_HOST'] ) ) ) );
+	$legacy = array( 'nexxusadvirsor.com', 'www.nexxusadvirsor.com' );
+	if ( ! in_array( $host, $legacy, true ) ) {
+		return;
+	}
+	$path = isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '/'; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+	$home = untrailingslashit( home_url() );
+	if ( false !== strpos( $home, 'nexxusadvirsor.com' ) ) {
+		return; // Evita bucles si el sitio aún usa el dominio antiguo.
+	}
+	wp_redirect( $home . '/' . ltrim( $path, '/' ), 301, 'NEXXUS' ); // phpcs:ignore WordPress.Security.SafeRedirect.wp_redirect_wp_redirect
+	exit;
+}
+add_action( 'init', 'nexxus_legacy_domain_redirect', 0 );
 
 /**
  * Configuración básica del tema.
