@@ -88,6 +88,15 @@ Columnas de **oportunidades**: `referencia`, `publicar`, `estado`, `titulo`, `ti
 
 En `fotos` ponga enlaces de Drive (compartidos como «cualquiera con el enlace») separados por espacios: la primera es la imagen principal y el resto la galería. Se descargan una sola vez. **El enlace publicado es público**: ponga en esas pestañas solo datos de ficha ciega y guarde precios, propietarios y direcciones en otra pestaña que no publique.
 
+## Contacto rápido, Análisis y actualidad, reseñas y SEO para IA (desde la versión 1.13)
+
+- **Botones flotantes de llamada y WhatsApp** en todas las páginas, abajo a la izquierda. Se configuran en Apariencia → Personalizar → «NEXXUS · Contacto rápido, reseñas y SEO» (número de WhatsApp y mensaje inicial). Si hay Google Analytics o Tag Manager, cada clic se registra como evento `contact_click`.
+- **Análisis y actualidad** (menú «Actualidad» del escritorio, dirección `/actualidad/`): artículos propios **sin fecha visible**. La fecha sí se declara a Google en los datos estructurados. En «Todos los artículos» aparece un botón para crear como **borrador** los tres artículos iniciales (Plan Estatal de Vivienda, financiación de la construcción industrializada y el ecosistema REMAGIN · CUALIMETAL · DS Consultores). Revíselos y pulse «Publicar». En cuanto haya uno publicado, aparece «Actualidad» en el menú y los tres últimos en la portada.
+- **Preguntas frecuentes** en la portada, con datos estructurados FAQPage.
+- **Reseñas de Google**: el bloque está oculto hasta que se rellenan el Place ID del Perfil de Empresa y una clave de la API de Places (New). Solo muestra reseñas reales, con su autor y la atribución a Google, y un botón «Déjenos su reseña».
+- **Visibilidad en buscadores e IA**: datos estructurados de la empresa y de su responsable (ámbito España), `/llms.txt` con el resumen del sitio, mapa del sitio y permisos para asistentes de IA en `robots.txt`, e imagen corporativa al compartir enlaces (1200 × 630).
+- Tras actualizar, vaya a Ajustes → Enlaces permanentes y pulse «Guardar» una vez, para activar `/actualidad/`. Después vacíe la caché del servidor.
+
 ## Antes de publicar
 
 - **Textos legales.** Al activar el tema se crean dos páginas en **borrador**: «Aviso legal» y «Política de privacidad». Son un punto de partida con los datos del titular; revíselas con su asesor legal y publíquelas. En cuanto estén publicadas, el enlace aparece solo en el pie y en el formulario.

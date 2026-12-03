@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'NEXXUS_VERSION', '1.12.1' );
+define( 'NEXXUS_VERSION', '1.13.0' );
 
 require get_template_directory() . '/inc/content.php';
 require get_template_directory() . '/inc/illustrations.php';
@@ -21,6 +21,11 @@ require get_template_directory() . '/inc/properties-import.php';
 require get_template_directory() . '/inc/opportunities.php';
 require get_template_directory() . '/inc/featured.php';
 require get_template_directory() . '/inc/sync.php';
+require get_template_directory() . '/inc/articles.php';
+require get_template_directory() . '/inc/articles-seed.php';
+require get_template_directory() . '/inc/seo.php';
+require get_template_directory() . '/inc/reviews.php';
+require get_template_directory() . '/inc/quick-contact.php';
 if ( file_exists( get_template_directory() . '/inc/opportunities-seed.php' ) ) {
 	require get_template_directory() . '/inc/opportunities-seed.php';
 }
@@ -464,6 +469,45 @@ function nexxus_customize( $wp_customize ) {
 			'type'        => 'checkbox',
 		)
 	);
+
+	// v1.13 · Contacto rápido, reseñas de Google y SEO.
+	$wp_customize->add_section(
+		'nexxus_visibilidad',
+		array(
+			'title'       => 'NEXXUS · Contacto rápido, reseñas y SEO',
+			'description' => 'Botones flotantes de llamada y WhatsApp, reseñas de Google y datos para buscadores y asistentes de IA.',
+			'priority'    => 34,
+		)
+	);
+	$nexxus_vis = array(
+		'fab_show'      => array( true, 'wp_validate_boolean', 'checkbox', 'Mostrar botones flotantes de llamada y WhatsApp', 'Acompañan al visitante en todas las páginas, abajo a la izquierda.' ),
+		'whatsapp'      => array( '', 'sanitize_text_field', 'text', 'Número de WhatsApp', 'Con prefijo de país, p. ej. 34696945585. Vacío: se usa el teléfono de contacto.' ),
+		'whatsapp_msg'  => array( '', 'sanitize_text_field', 'text', 'Mensaje inicial de WhatsApp', 'Vacío: «Hola, les escribo desde la web de NEXXUS Advisor…».' ),
+		'reviews_show'  => array( true, 'wp_validate_boolean', 'checkbox', 'Mostrar reseñas de Google en portada', 'Solo aparecen si se configuran los dos campos siguientes y Google devuelve valoraciones.' ),
+		'gplace_id'     => array( '', 'sanitize_text_field', 'text', 'Google · Place ID del Perfil de Empresa', 'Empieza por «ChIJ…». Se obtiene en el buscador de Place ID de Google Maps Platform.' ),
+		'gplaces_key'   => array( '', 'sanitize_text_field', 'password', 'Google · Clave de la API de Places', 'Restrinja la clave a «Places API (New)». Se usa solo desde el servidor y nunca se muestra al visitante.' ),
+		'same_as'       => array( '', 'sanitize_textarea_field', 'textarea', 'Perfiles externos de la empresa', 'Una dirección por línea: LinkedIn, Perfil de Empresa de Google, etc. Ayuda a buscadores e IA a identificar la marca.' ),
+		'author_bio'    => array( '', 'sanitize_textarea_field', 'textarea', 'Sobre el autor (artículos)', 'Texto breve que aparece al pie de cada artículo. Vacío: texto por defecto.' ),
+		'og_fallback'   => array( true, 'wp_validate_boolean', 'checkbox', 'Imagen corporativa al compartir en redes', 'Añade la imagen de NEXXUS (o la imagen principal de cada ficha) cuando se comparte un enlace.' ),
+	);
+	foreach ( $nexxus_vis as $key => $f ) {
+		$wp_customize->add_setting(
+			'nexxus_' . $key,
+			array(
+				'default'           => $f[0],
+				'sanitize_callback' => $f[1],
+			)
+		);
+		$wp_customize->add_control(
+			'nexxus_' . $key,
+			array(
+				'section'     => 'nexxus_visibilidad',
+				'label'       => $f[3],
+				'description' => $f[4],
+				'type'        => $f[2],
+			)
+		);
+	}
 
 	$defaults = nexxus_defaults();
 	foreach ( $fields as $key => $f ) {

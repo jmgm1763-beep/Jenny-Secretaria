@@ -523,6 +523,48 @@ $nexxus_status_labels = array(
 	</div>
 </section>
 
+<?php $nexxus_news = nexxus_get_articles( 3 ); ?>
+<?php if ( $nexxus_news ) : ?>
+<section class="section section--tint" id="actualidad" aria-labelledby="actualidad-t">
+	<div class="wrap">
+		<div class="news__head">
+			<div class="section__head">
+				<p class="eyebrow">Análisis y actualidad</p>
+				<h2 id="actualidad-t">Vivienda, financiación e industrialización, explicadas.</h2>
+			</div>
+			<a class="btn btn--line" href="<?php echo esc_url( nexxus_articles_url() ); ?>">Ver todos los análisis</a>
+		</div>
+		<div class="acards">
+			<?php
+			foreach ( $nexxus_news as $nexxus_a ) {
+				echo nexxus_article_card( $nexxus_a ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			}
+			?>
+		</div>
+	</div>
+</section>
+<?php endif; ?>
+
+<?php nexxus_reviews_section(); ?>
+
+<section class="section faq" id="preguntas-frecuentes" aria-labelledby="faq-t">
+	<div class="wrap faq__in">
+		<div class="section__head">
+			<p class="eyebrow">Preguntas frecuentes</p>
+			<h2 id="faq-t">Lo que nos preguntan antes de empezar.</h2>
+			<p class="lead">Si no encuentra su respuesta, llámenos o escríbanos por WhatsApp al <a href="<?php echo esc_url( nexxus_tel_href( $nexxus_phone ) ); ?>"><?php echo esc_html( $nexxus_phone ); ?></a>.</p>
+		</div>
+		<div class="faq__list">
+			<?php foreach ( nexxus_faqs() as $nexxus_i => $nexxus_f ) : ?>
+				<details class="faq__item"<?php echo 0 === $nexxus_i ? ' open' : ''; ?>>
+					<summary><?php echo esc_html( $nexxus_f[0] ); ?></summary>
+					<p><?php echo esc_html( $nexxus_f[1] ); ?></p>
+				</details>
+			<?php endforeach; ?>
+		</div>
+	</div>
+</section>
+
 <?php $nexxus_contact_bg = nexxus_img( 'img_contact', 'nexxus-wide' ); ?>
 <section class="section section--dark contact<?php echo $nexxus_contact_bg ? ' contact--photo' : ''; ?>" id="contacto" aria-labelledby="contacto-t">
 	<?php if ( $nexxus_contact_bg ) : ?>

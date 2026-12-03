@@ -370,3 +370,16 @@
 	timer = setTimeout(show, 6000);
 	window.addEventListener('scroll', onScroll, { passive: true });
 })();
+
+/* v1.13 · Medición de clics en llamada y WhatsApp (si hay Google Analytics o Tag Manager). */
+(function () {
+	document.addEventListener('click', function (e) {
+		var a = e.target.closest ? e.target.closest('[data-nx-ev]') : null;
+		if (!a) { return; }
+		var method = a.getAttribute('data-nx-ev');
+		try {
+			if (typeof window.gtag === 'function') { window.gtag('event', 'contact_click', { method: method }); }
+			if (Array.isArray(window.dataLayer)) { window.dataLayer.push({ event: 'nexxus_contact', method: method }); }
+		} catch (err) { /* sin medición */ }
+	});
+})();

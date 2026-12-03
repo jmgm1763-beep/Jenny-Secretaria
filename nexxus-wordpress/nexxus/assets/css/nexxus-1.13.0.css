@@ -3,7 +3,7 @@ Theme Name: NEXXUS
 Theme URI: https://github.com/jmgm1763-beep/jenny-secretaria
 Author: Josep M. González · Consultor Inmobiliario
 Description: Web corporativa de NEXXUS · Real Estate y construcción industrializada. Página única construida a partir del Dossier Corporativo (Ed. 01) y del Manual de Identidad v1.0: azul noche, acentos en azul tecnológico, tipografía Montserrat y esquemas técnicos vectoriales. Incluye formulario de contacto propio, sin plugins ni llamadas a servicios externos.
-Version: 1.12.1
+Version: 1.13.0
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
@@ -1484,4 +1484,111 @@ h2 { font-size: clamp(2rem, 4.2vw, 3.375rem); letter-spacing: -.025em; line-heig
 	.promo__figs { display: none; }
 	.promo__close { top: 6px; right: 6px; width: 28px; height: 28px; font-size: 1rem; }
 	.promo__dots { right: 14px; bottom: 12px; }
+}
+
+/* ---------- v1.13 · Botón secundario sobre fondo claro ---------- */
+.btn--line { background: transparent; color: var(--navy); border-color: var(--navy); }
+.btn--line:hover { background: var(--navy); border-color: var(--navy); color: var(--white); }
+
+/* ---------- v1.13 · Contacto rápido flotante (llamada y WhatsApp) ---------- */
+.fab { position: fixed; left: 24px; bottom: 24px; z-index: 59; display: flex; flex-direction: column; gap: 12px; }
+.fab__btn { display: inline-flex; align-items: center; height: 56px; min-width: 56px; padding: 0 16px; border-radius: 28px; color: var(--white); text-decoration: none; box-shadow: 0 10px 28px rgba(3, 19, 41, .32); transition: transform .2s ease, box-shadow .2s ease; }
+.fab__btn svg { flex: none; }
+.fab__btn--tel { background: var(--navy); border: 2px solid var(--cyan); padding: 0 14px; }
+.fab__btn--tel svg { color: var(--cyan); }
+.fab__btn--wa { background: #1F9D55; padding: 0 15px; }
+.fab__label { max-width: 0; overflow: hidden; white-space: nowrap; font-size: .875rem; font-weight: 700; letter-spacing: .01em; transition: max-width .3s ease, margin .3s ease; }
+.fab__btn:hover, .fab__btn:focus-visible { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(3, 19, 41, .4); }
+.fab__btn:hover .fab__label, .fab__btn:focus-visible .fab__label { max-width: 240px; margin-left: 10px; }
+.fab__btn:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .fab__btn, .fab__label { transition: none; } }
+@media (max-width: 720px) {
+	.fab { left: 16px; bottom: 16px; gap: 10px; }
+	.fab__btn { height: 52px; min-width: 52px; padding: 0 13px; }
+	.fab__btn--tel { padding: 0 12px; }
+	.has-fab .promo { left: 84px; }
+	.has-fab .promo__item { grid-template-columns: 88px minmax(0, 1fr); }
+	.has-fab .promo__img { min-height: 104px; }
+}
+@media print { .fab, .promo { display: none !important; } }
+
+/* ---------- v1.13 · Análisis y actualidad ---------- */
+.news__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: clamp(40px, 5vw, 64px); }
+.news__head .section__head { margin-bottom: 0; }
+.acards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px 28px; }
+.acard { display: flex; flex-direction: column; }
+.acard__img { display: block; aspect-ratio: 16 / 10; margin-bottom: 18px; overflow: hidden; background: var(--navy); }
+.acard__img img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+.acard:hover .acard__img img { transform: scale(1.04); }
+.acard__img--empty { display: grid; place-items: center; background: linear-gradient(135deg, var(--navy) 0%, var(--navy-soft) 100%); }
+.acard__img--empty .isotipo { width: 56px; opacity: .5; }
+.acard__meta { margin: 0 0 8px; color: var(--ink-soft); font-size: .6875rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.acard h3 { font-size: 1.25rem; font-weight: 800; line-height: 1.25; letter-spacing: -.01em; }
+.acard h3 a { color: inherit; text-decoration: none; }
+.acard h3 a:hover { color: var(--navy-soft); text-decoration: underline; text-decoration-color: var(--cyan); text-decoration-thickness: 2px; }
+.acard__ex { margin: 12px 0 0; color: var(--ink-soft); font-size: .9375rem; line-height: 1.55; }
+.acard__more { margin: auto 0 0; padding-top: 16px; }
+.acard__more a { color: var(--navy); font-size: .875rem; font-weight: 700; text-decoration: none; border-bottom: 2px solid var(--cyan); padding-bottom: 2px; }
+
+.article .phero h1 { max-width: 24ch; font-size: clamp(2rem, 4.4vw, 3.5rem); }
+.article__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: clamp(40px, 6vw, 96px); align-items: start; padding-block: clamp(48px, 7vw, 104px); }
+.article__body { max-width: 720px; font-size: 1.0625rem; line-height: 1.7; }
+.article__body h2 { margin: 1.8em 0 .6em; font-size: clamp(1.375rem, 2.2vw, 1.75rem); letter-spacing: -.01em; }
+.article__body li { margin-bottom: .5em; }
+.article__body ul.fuentes { padding: 20px 24px 20px 40px; background: var(--tint); font-size: .9375rem; }
+.article__body em { color: var(--ink-soft); font-size: .9375rem; }
+.article__side { position: sticky; top: calc(var(--header-h) + 24px); display: grid; gap: 20px; }
+.author { padding: 28px; background: var(--navy); color: var(--white); }
+.author .isotipo { width: 36px; margin-bottom: 16px; opacity: .8; }
+.author__label { margin: 0 0 6px; color: var(--cyan); font-size: .6875rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+.author__name { margin: 0; font-size: 1.25rem; font-weight: 800; }
+.author__role { margin: 2px 0 14px; color: var(--silver); font-size: .875rem; font-weight: 600; }
+.author__bio { margin: 0; color: var(--silver); font-size: .9375rem; line-height: 1.6; }
+.article__cta { display: grid; gap: 12px; padding: 28px; border: 1px solid var(--rule); }
+.article__cta p { margin: 0; color: var(--ink-soft); }
+.article__cta .article__cta-t { color: var(--navy); font-size: 1.125rem; font-weight: 800; }
+.article__cta .btn { width: 100%; }
+.article__cta-link { color: var(--navy); font-size: .875rem; font-weight: 700; text-decoration-color: var(--cyan); text-underline-offset: 3px; }
+
+/* ---------- v1.13 · Preguntas frecuentes ---------- */
+.faq__in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+.faq__in .section__head { position: sticky; top: calc(var(--header-h) + 32px); margin-bottom: 0; }
+.faq__in .lead a { color: var(--navy); font-weight: 700; text-decoration-color: var(--cyan); white-space: nowrap; }
+.faq__list { border-top: 1px solid var(--rule); }
+.faq__item { border-bottom: 1px solid var(--rule); }
+.faq__item summary { position: relative; display: block; width: 100%; padding: 22px 48px 22px 0; font-size: 1.0625rem; font-weight: 700; line-height: 1.4; cursor: pointer; list-style: none; }
+.faq__item summary::-webkit-details-marker { display: none; }
+.faq__item summary::after { position: absolute; right: 8px; top: 50%; width: 10px; height: 10px; transform: translateY(-70%) rotate(45deg); }
+.faq__item[open] summary::after { transform: translateY(-20%) rotate(-135deg); }
+.faq__item summary:hover { color: var(--navy-soft); }
+.faq__item summary:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
+.faq__item p { margin: 0 0 24px; max-width: 64ch; color: var(--ink-soft); line-height: 1.65; }
+
+/* ---------- v1.13 · Reseñas de Google ---------- */
+.reviews__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: clamp(36px, 5vw, 56px); }
+.reviews__score { display: flex; align-items: center; gap: 16px; }
+.reviews__num { margin: 0; font-size: clamp(2.75rem, 5vw, 3.75rem); font-weight: 800; line-height: 1; letter-spacing: -.03em; }
+.reviews__count { margin: 4px 0 0; color: var(--ink-soft); font-size: .8125rem; font-weight: 600; }
+.stars { display: inline-flex; gap: 2px; color: var(--rule); font-size: 1.125rem; line-height: 1; }
+.stars .is-on { color: #F5B301; }
+.reviews__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 0; padding: 0; list-style: none; }
+.review { display: flex; flex-direction: column; gap: 12px; padding: 28px; background: var(--tint); }
+.review__stars { margin: 0; }
+.review__text { margin: 0; }
+.review__text p { margin: 0; line-height: 1.6; }
+.review__author { display: flex; align-items: center; gap: 10px; margin: auto 0 0; font-size: .875rem; font-weight: 700; }
+.review__author img { border-radius: 50%; }
+.review__author a { color: var(--navy); text-decoration: none; }
+.reviews__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 32px; }
+.reviews__attr { margin: 0 auto 0 0; color: var(--ink-soft); font-size: .8125rem; font-weight: 600; }
+
+@media (max-width: 960px) {
+	.acards, .reviews__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.article__grid, .faq__in { grid-template-columns: 1fr; }
+	.article__side, .faq__in .section__head { position: static; }
+}
+@media (max-width: 720px) {
+	.acards, .reviews__list { grid-template-columns: 1fr; }
+	.news__head .btn, .reviews__foot .btn { width: 100%; }
+	.faq__item summary { font-size: 1rem; }
 }
