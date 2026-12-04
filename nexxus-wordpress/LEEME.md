@@ -75,7 +75,7 @@ Sección de coinversión con explicación, pasos y formulario propio de solicitu
 
 **Oportunidades iniciales.** En *Club Deal → Sincronizar (Sheets)* el botón *Crear oportunidades iniciales* da de alta Favaret (CD-AMP-01, con sus imágenes) y las naves adosadas de Amposta (CD-AMP-02). Revise los textos y complete ticket, plazo e inversión.
 
-**Destacado flotante en portada.** En cualquier activo u oportunidad, la casilla *Destacar en portada* (con fechas *Desde/Hasta* opcionales) lo muestra en una tarjeta discreta abajo a la derecha. Aparece a los 6 segundos o al bajar por la página, rota si hay varios y, si el visitante la cierra, no vuelve a verla en 7 días. Se desactiva por completo en *Personalizar → Líneas de negocio → Mostrar destacado flotante en portada*.
+**Destacado flotante en portada.** En cualquier activo u oportunidad, la casilla *Destacar en portada* (con fechas *Desde/Hasta* opcionales) lo muestra en una tarjeta discreta abajo a la derecha. Aparece a los 6 segundos o al bajar por la página, rota si hay varios y, si el visitante la cierra, no vuelve a verla hasta su siguiente visita (al cerrar el navegador). Se desactiva por completo en *Personalizar → Líneas de negocio → Mostrar destacado flotante en portada*.
 
 **Alta automática desde Google Sheets.** Activos y oportunidades se gestionan en dos hojas de cálculo (una fila por ficha). La web las lee cada hora y crea, actualiza u oculta las fichas:
 

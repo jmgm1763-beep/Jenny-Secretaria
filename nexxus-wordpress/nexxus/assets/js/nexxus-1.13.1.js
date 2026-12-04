@@ -313,15 +313,15 @@
 	items.forEach(function (el) { io.observe(el); });
 })();
 
-/* Destacado flotante en portada: aparece a los 6 s o al bajar un 30 %, se cierra 7 días. */
+/* Destacado flotante en portada: aparece a los 6 s o al bajar un 30 %.
+   Si el visitante lo cierra, no vuelve a salir hasta que cierre el navegador (vuelve en la siguiente visita). */
 (function () {
 	var box = document.getElementById('nx-promo');
 	if (!box) { return; }
 	var key = 'nxPromo:' + (box.getAttribute('data-key') || '');
-	var WEEK = 7 * 24 * 3600 * 1000;
 	try {
-		var seen = parseInt(window.localStorage.getItem(key) || '0', 10);
-		if (seen && Date.now() - seen < WEEK) { return; }
+		window.localStorage.removeItem(key); // Cierres guardados por versiones anteriores (7 días): se olvidan.
+		if (window.sessionStorage.getItem(key)) { return; }
 	} catch (e) {}
 
 	var items = box.querySelectorAll('.promo__item');
@@ -361,7 +361,7 @@
 	box.querySelector('.promo__close').addEventListener('click', function () {
 		stopRot();
 		box.hidden = true;
-		try { window.localStorage.setItem(key, String(Date.now())); } catch (e) {}
+		try { window.sessionStorage.setItem(key, '1'); } catch (e) {}
 	});
 	document.addEventListener('keydown', function (e) {
 		if (e.key === 'Escape' && shown && !box.hidden && box.contains(document.activeElement)) { box.querySelector('.promo__close').click(); }
