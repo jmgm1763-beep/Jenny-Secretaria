@@ -14,7 +14,7 @@ $nexxus_items = nexxus_get_articles( 60 );
 	<div class="wrap phero__in">
 		<p class="phero__tags"><span class="phero__line">Análisis y actualidad</span></p>
 		<h1>Vivienda, financiación e industrialización, explicadas.</h1>
-		<p class="phero__lead">Análisis claros sobre el mercado inmobiliario, las ayudas públicas a la vivienda y la construcción industrializada en España, escritos por <?php echo esc_html( nexxus_opt( 'contact_name' ) ); ?>, <?php echo esc_html( mb_strtolower( nexxus_opt( 'contact_role' ) ) ); ?>.</p>
+		<p class="phero__lead">Análisis claros sobre el mercado inmobiliario, las ayudas públicas a la vivienda y la construcción industrializada en España, firmados por <?php echo esc_html( nexxus_opt( 'contact_name' ) ); ?> · <?php echo esc_html( nexxus_opt( 'contact_role' ) ); ?>.</p>
 	</div>
 </header>
 

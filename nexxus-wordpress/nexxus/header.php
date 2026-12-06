@@ -8,16 +8,13 @@
 $nexxus_phone = nexxus_opt( 'contact_phone' );
 $nexxus_nav   = array(
 	'quienes-somos' => 'Quiénes somos',
-	'modelo'        => 'El modelo',
-	'lineas'        => 'Líneas de negocio',
-	'ecosistema'    => 'Ecosistema',
-	'ventajas'      => 'Ventajas',
+	'lineas'        => 'Servicios',
 );
+if ( nexxus_get_projects( 1 ) ) {
+	$nexxus_nav['proyectos'] = 'Proyectos';
+}
 if ( get_theme_mod( 'nexxus_club_show', true ) ) {
 	$nexxus_nav['club-deal'] = 'Club Deal';
-}
-if ( nexxus_get_projects( 1 ) ) {
-	$nexxus_nav = array_slice( $nexxus_nav, 0, 3, true ) + array( 'proyectos' => 'Proyectos' ) + array_slice( $nexxus_nav, 3, null, true );
 }
 $nexxus_props_on = (bool) nexxus_get_assets( 1 );
 $nexxus_news_on  = (bool) nexxus_get_articles( 1 );

@@ -183,96 +183,7 @@ $nexxus_poster = absint( get_theme_mod( 'nexxus_img_hero', 0 ) ) ? wp_get_attach
 	</div>
 </section>
 
-<?php $nexxus_projects = nexxus_get_projects(); ?>
-<?php if ( $nexxus_projects ) : ?>
-<?php
-$nexxus_counts = array(
-	'ejecutado'  => 0,
-	'en-proceso' => 0,
-);
-foreach ( $nexxus_projects as $nexxus_pr ) {
-	$nexxus_counts[ nexxus_project_status( $nexxus_pr->ID ) ]++;
-}
-$nexxus_status_labels = array(
-	'ejecutado'  => 'Ejecutado',
-	'en-proceso' => 'En proceso',
-);
-?>
-<section class="section section--tint" id="proyectos" aria-labelledby="proyectos-t">
-	<div class="wrap">
-		<div class="section__head section__head--row reveal">
-			<div>
-				<p class="eyebrow">Proyectos</p>
-				<h2 id="proyectos-t">Ejecutados y en proceso.</h2>
-			</div>
-			<?php
-			$nexxus_line_counts = array();
-			foreach ( $nexxus_projects as $nexxus_pr ) {
-				$nexxus_ln = nexxus_project_line( $nexxus_pr->ID );
-				if ( $nexxus_ln ) {
-					$nexxus_line_counts[ $nexxus_ln ] = isset( $nexxus_line_counts[ $nexxus_ln ] ) ? $nexxus_line_counts[ $nexxus_ln ] + 1 : 1;
-				}
-			}
-			ksort( $nexxus_line_counts );
-			$nexxus_show_status = $nexxus_counts['ejecutado'] && $nexxus_counts['en-proceso'];
-			$nexxus_show_lines  = count( $nexxus_line_counts ) > 1;
-			?>
-			<?php if ( $nexxus_show_status || $nexxus_show_lines ) : ?>
-				<div class="pfilters">
-					<?php if ( $nexxus_show_status ) : ?>
-						<div class="pfilter" role="group" aria-label="Filtrar proyectos por estado">
-							<button type="button" class="pfilter__btn is-on" data-group="status" data-filter="todos" aria-pressed="true">Todos <span><?php echo esc_html( count( $nexxus_projects ) ); ?></span></button>
-							<button type="button" class="pfilter__btn" data-group="status" data-filter="ejecutado" aria-pressed="false">Ejecutados <span><?php echo esc_html( $nexxus_counts['ejecutado'] ); ?></span></button>
-							<button type="button" class="pfilter__btn" data-group="status" data-filter="en-proceso" aria-pressed="false">En proceso <span><?php echo esc_html( $nexxus_counts['en-proceso'] ); ?></span></button>
-						</div>
-					<?php endif; ?>
-					<?php if ( $nexxus_show_lines ) : ?>
-						<div class="pfilter pfilter--line" role="group" aria-label="Filtrar proyectos por línea de negocio">
-							<button type="button" class="pfilter__btn is-on" data-group="line" data-filter="todos" aria-pressed="true">Todas las líneas</button>
-							<?php foreach ( $nexxus_line_counts as $nexxus_ln => $nexxus_n ) : ?>
-								<button type="button" class="pfilter__btn" data-group="line" data-filter="<?php echo esc_attr( $nexxus_ln ); ?>" aria-pressed="false">Línea <?php echo esc_html( strtoupper( $nexxus_ln ) ); ?> <span><?php echo esc_html( $nexxus_n ); ?></span></button>
-							<?php endforeach; ?>
-						</div>
-					<?php endif; ?>
-				</div>
-			<?php endif; ?>
-		</div>
-
-		<div class="projects">
-			<?php foreach ( $nexxus_projects as $nexxus_pr ) : ?>
-				<?php
-				$nexxus_st      = nexxus_project_status( $nexxus_pr->ID );
-				$nexxus_caption = get_the_title( $nexxus_pr ) . ( has_excerpt( $nexxus_pr ) ? ' · ' . get_the_excerpt( $nexxus_pr ) : '' );
-				?>
-				<article class="project reveal" data-status="<?php echo esc_attr( $nexxus_st ); ?>" data-line="<?php echo esc_attr( nexxus_project_line( $nexxus_pr->ID ) ); ?>">
-					<?php if ( has_post_thumbnail( $nexxus_pr ) ) : ?>
-						<figure class="photo project__img">
-							<a class="zoom" href="<?php echo esc_url( get_the_post_thumbnail_url( $nexxus_pr, 'full' ) ); ?>" data-caption="<?php echo esc_attr( $nexxus_caption ); ?>" aria-label="<?php echo esc_attr( 'Ampliar imagen: ' . get_the_title( $nexxus_pr ) ); ?>"><?php echo get_the_post_thumbnail( $nexxus_pr, 'nexxus-card', array( 'loading' => 'lazy' ) ); ?></a>
-							<span class="project__status project__status--<?php echo esc_attr( $nexxus_st ); ?>"><?php echo esc_html( $nexxus_status_labels[ $nexxus_st ] ); ?></span>
-						</figure>
-					<?php else : ?>
-						<div class="project__img project__img--empty">
-							<?php echo nexxus_isotipo(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-							<span class="project__status project__status--<?php echo esc_attr( $nexxus_st ); ?>"><?php echo esc_html( $nexxus_status_labels[ $nexxus_st ] ); ?></span>
-						</div>
-					<?php endif; ?>
-					<?php if ( nexxus_project_partner( $nexxus_pr->ID ) ) : ?>
-						<p class="project__partner"><?php echo esc_html( nexxus_project_partner( $nexxus_pr->ID ) ); ?></p>
-					<?php endif; ?>
-					<?php if ( nexxus_project_has_detail( $nexxus_pr ) ) : ?>
-						<h3><a class="project__link" href="<?php echo esc_url( get_permalink( $nexxus_pr ) ); ?>"><?php echo esc_html( get_the_title( $nexxus_pr ) ); ?></a></h3>
-					<?php else : ?>
-						<h3><?php echo esc_html( get_the_title( $nexxus_pr ) ); ?></h3>
-					<?php endif; ?>
-					<?php if ( has_excerpt( $nexxus_pr ) ) : ?>
-						<p><?php echo esc_html( get_the_excerpt( $nexxus_pr ) ); ?></p>
-					<?php endif; ?>
-				</article>
-			<?php endforeach; ?>
-		</div>
-	</div>
-</section>
-<?php endif; ?>
+<?php get_template_part( 'parts/projects', null, array( 'home' => true ) ); ?>
 
 <section class="section" id="ecosistema" aria-labelledby="eco-t">
 	<div class="wrap">
@@ -576,7 +487,8 @@ $nexxus_status_labels = array(
 			<h2 id="contacto-t">Hablemos de su próximo activo.</h2>
 			<p class="lead">Un suelo por desarrollar, una nave logística o un edificio de viviendas.</p>
 
-			<div class="contact__card">
+			<div class="contact__card<?php echo nexxus_portrait() ? ' contact__card--photo' : ''; ?>">
+				<?php echo nexxus_portrait( 'contact__portrait', 'medium_large' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				<p class="contact__label">Dirección</p>
 				<p class="contact__name"><?php echo esc_html( nexxus_opt( 'contact_name' ) ); ?></p>
 				<p class="contact__role"><?php echo esc_html( nexxus_opt( 'contact_role' ) ); ?></p>

@@ -40,7 +40,10 @@ while ( have_posts() ) :
 
 			<aside class="article__side" aria-label="Autor y contacto">
 				<div class="author">
-					<?php echo nexxus_isotipo(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					<?php
+					$nexxus_face = nexxus_portrait( 'author__photo' );
+					echo $nexxus_face ? $nexxus_face : nexxus_isotipo(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+					?>
 					<p class="author__label">Sobre el autor</p>
 					<p class="author__name"><?php echo esc_html( nexxus_opt( 'contact_name' ) ); ?></p>
 					<p class="author__role"><?php echo esc_html( nexxus_opt( 'contact_role' ) ); ?> · NEXXUS Advisor</p>

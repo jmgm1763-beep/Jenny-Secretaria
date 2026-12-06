@@ -123,6 +123,10 @@ function nexxus_schema_graph() {
 		'description' => function_exists( 'nexxus_author_bio' ) ? nexxus_author_bio() : '',
 		'url'         => $home,
 	);
+	$face = absint( get_theme_mod( 'nexxus_img_retrato', 0 ) );
+	if ( $face ) {
+		$person['image'] = wp_get_attachment_image_url( $face, 'medium_large' );
+	}
 
 	$faq = array(
 		'@type'      => 'FAQPage',

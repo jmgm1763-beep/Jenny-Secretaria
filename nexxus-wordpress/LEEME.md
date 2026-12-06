@@ -97,6 +97,16 @@ En `fotos` ponga enlaces de Drive (compartidos como «cualquiera con el enlace»
 - **Visibilidad en buscadores e IA**: datos estructurados de la empresa y de su responsable (ámbito España), `/llms.txt` con el resumen del sitio, mapa del sitio y permisos para asistentes de IA en `robots.txt`, e imagen corporativa al compartir enlaces (1200 × 630).
 - Tras actualizar, vaya a Ajustes → Enlaces permanentes y pulse «Guardar» una vez, para activar `/actualidad/`. Después vacíe la caché del servidor.
 
+## Ajustes de presentación (desde la versión 1.14)
+
+- **Menú más corto**: Quiénes somos · Servicios · Proyectos · Club Deal · Properties · Actualidad · Contacto. Ya no desborda la pantalla en ningún tamaño.
+- **Proyectos del ecosistema**: la portada muestra 6 y un botón «Ver los N proyectos» lleva al listado completo, con filtros, en `/proyectos/`. Los títulos escritos en MAYÚSCULAS se muestran con mayúscula inicial.
+- **Pie legal**: solo Aviso legal, Política de privacidad y Política de cookies (si existe), una vez cada uno y en castellano.
+- **Datos de contacto**: al instalar, «Josep M Gonzalez» pasa a «Josep M. González», «BDM» pasa a «Consultor Inmobiliario» y se corrige la coma del subtítulo de portada. Cualquier otro texto que haya escrito se respeta.
+- **Retrato profesional**: nuevo hueco en Personalizar → NEXXUS · Imágenes. Se muestra en Contacto, en cada artículo y en los datos para Google.
+- **Franja de «Quiénes somos»**: si la imagen mide menos de 1.200 px de ancho no se muestra, para evitar imágenes pixeladas.
+- **Destacado flotante** más compacto. Se aparta al llegar a un formulario o al pie.
+
 ## Antes de publicar
 
 - **Textos legales.** Al activar el tema se crean dos páginas en **borrador**: «Aviso legal» y «Política de privacidad». Son un punto de partida con los datos del titular; revíselas con su asesor legal y publíquelas. En cuanto estén publicadas, el enlace aparece solo en el pie y en el formulario.

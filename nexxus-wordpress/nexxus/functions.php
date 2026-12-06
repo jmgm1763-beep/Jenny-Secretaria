@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'NEXXUS_VERSION', '1.13.1' );
+define( 'NEXXUS_VERSION', '1.14.0' );
 
 require get_template_directory() . '/inc/content.php';
 require get_template_directory() . '/inc/illustrations.php';
@@ -531,6 +531,28 @@ function nexxus_customize( $wp_customize ) {
 add_action( 'customize_register', 'nexxus_customize' );
 
 /**
+ * Versión 1.14: unifica nombre, cargo y subtítulo con la firma profesional (una sola vez).
+ * Solo cambia los valores exactos que se detectaron en la revisión; cualquier otro texto se respeta.
+ */
+function nexxus_upgrade_114() {
+	if ( get_option( 'nexxus_upgrade_114' ) ) {
+		return;
+	}
+	if ( 'Josep M Gonzalez' === trim( (string) get_theme_mod( 'nexxus_contact_name', '' ) ) ) {
+		set_theme_mod( 'nexxus_contact_name', 'Josep M. González' );
+	}
+	if ( 'BDM' === trim( (string) get_theme_mod( 'nexxus_contact_role', '' ) ) ) {
+		set_theme_mod( 'nexxus_contact_role', 'Consultor Inmobiliario' );
+	}
+	$hero = (string) get_theme_mod( 'nexxus_hero_text', '' );
+	if ( false !== strpos( $hero, 'sistema constructivo, y comercialización' ) ) {
+		set_theme_mod( 'nexxus_hero_text', str_replace( 'sistema constructivo, y comercialización', 'sistema constructivo y comercialización', $hero ) );
+	}
+	update_option( 'nexxus_upgrade_114', 1 );
+}
+add_action( 'init', 'nexxus_upgrade_114' );
+
+/**
  * Al activar el tema: crea, como borradores, las páginas legales pendientes de revisión.
  * No se publican solas: el titular debe revisarlas antes.
  */
@@ -568,27 +590,50 @@ add_action( 'after_switch_theme', 'nexxus_on_activation' );
  * Enlaces legales del pie: menú «legal» si existe; si no, las páginas legales ya publicadas.
  */
 function nexxus_legal_links() {
+	// Solo los textos legales, una vez cada uno y con su nombre en castellano,
+	// aunque el menú «legal» o las páginas publicadas incluyan formularios u otras páginas.
+	$candidates = array();
 	if ( has_nav_menu( 'legal' ) ) {
-		wp_nav_menu(
-			array(
-				'theme_location' => 'legal',
-				'container'      => false,
-				'menu_class'     => 'legal-links',
-				'depth'          => 1,
-				'fallback_cb'    => false,
-			)
-		);
-		return;
-	}
-	$items = '';
-	foreach ( array( 'aviso-legal', 'politica-de-privacidad' ) as $slug ) {
-		$page = get_page_by_path( $slug );
-		if ( $page && 'publish' === $page->post_status ) {
-			$items .= '<li><a href="' . esc_url( get_permalink( $page ) ) . '">' . esc_html( get_the_title( $page ) ) . '</a></li>';
+		$locations = get_nav_menu_locations();
+		foreach ( (array) wp_get_nav_menu_items( $locations['legal'] ) as $item ) {
+			$candidates[] = array( $item->title, $item->url, $item->object_id );
 		}
 	}
-	if ( $items ) {
-		echo '<ul class="legal-links">' . $items . '</ul>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	$pages = get_pages( array( 'post_status' => 'publish' ) );
+	foreach ( $pages as $page ) {
+		$candidates[] = array( $page->post_title, get_permalink( $page ), $page->ID );
+	}
+	$privacy_id = (int) get_option( 'wp_page_for_privacy_policy' );
+	$types      = array(
+		'aviso'      => array( 'Aviso legal', '/aviso legal|legal notice/i' ),
+		'privacidad' => array( 'Política de privacidad', '/privacidad|privacy/i' ),
+		'cookies'    => array( 'Política de cookies', '/cookie/i' ),
+	);
+	$found = array();
+	foreach ( $types as $type => $t ) {
+		$best = null;
+		foreach ( $candidates as $c ) {
+			if ( ! preg_match( $t[1], $c[0] ) ) {
+				continue;
+			}
+			// Se prefiere el título en castellano y, para la privacidad, la página «politica-de-privacidad».
+			$score = preg_match( '/[áéíóúñ]|aviso|pol[ií]tica/i', $c[0] ) ? 2 : 0;
+			if ( 'privacidad' === $type && false !== strpos( $c[1], 'politica-de-privacidad' ) ) {
+				$score += 3;
+			}
+			if ( 'privacidad' === $type && $privacy_id && (int) $c[2] === $privacy_id ) {
+				++$score;
+			}
+			if ( null === $best || $score > $best[0] ) {
+				$best = array( $score, $c[1] );
+			}
+		}
+		if ( $best ) {
+			$found[ $type ] = '<li><a href="' . esc_url( $best[1] ) . '">' . esc_html( $t[0] ) . '</a></li>';
+		}
+	}
+	if ( $found ) {
+		echo '<ul class="legal-links">' . implode( '', $found ) . '</ul>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 	}
 }
 
@@ -628,6 +673,7 @@ function nexxus_image_slots() {
 		'img_linea_c' => 'Línea C · Vivienda pública y municipios',
 		'img_linea_d' => 'Línea D · Naves industriales llave en mano',
 		'img_contact' => 'Contacto (fondo de la sección)',
+		'img_retrato' => 'Retrato profesional del consultor (contacto y artículos · vertical o cuadrado, 800 px como mínimo)',
 	);
 }
 
@@ -698,6 +744,13 @@ function nexxus_photo( $key, $size, $class, $caption = '' ) {
 	if ( ! $id ) {
 		return '';
 	}
+	// Franjas panorámicas: una imagen pequeña (menos de 1.200 px de ancho) se vería pixelada; no se muestra.
+	if ( false !== strpos( $class, 'band' ) ) {
+		$meta = wp_get_attachment_metadata( $id );
+		if ( ! empty( $meta['width'] ) && (int) $meta['width'] < 1200 ) {
+			return '';
+		}
+	}
 	$img  = wp_get_attachment_image( $id, $size, false, array( 'loading' => 'lazy' ) );
 	$full = wp_get_attachment_image_url( $id, 'full' );
 	if ( ! $img || ! $full ) {
@@ -732,6 +785,17 @@ function nexxus_partner_mark( $partner, $class = 'plogo' ) {
 /**
  * Vídeo de fondo de la portada: array con 'url' y 'type', o array vacío.
  */
+/**
+ * Retrato del consultor (si se ha subido en Personalizar > NEXXUS · Imágenes).
+ */
+function nexxus_portrait( $class = 'portrait', $size = 'medium' ) {
+	$id = absint( get_theme_mod( 'nexxus_img_retrato', 0 ) );
+	if ( ! $id ) {
+		return '';
+	}
+	return wp_get_attachment_image( $id, $size, false, array( 'class' => $class, 'loading' => 'lazy', 'alt' => nexxus_opt( 'contact_name' ) . ', ' . nexxus_opt( 'contact_role' ) ) );
+}
+
 function nexxus_hero_video() {
 	$id = absint( get_theme_mod( 'nexxus_hero_video', 0 ) );
 	if ( ! $id ) {

@@ -3,7 +3,7 @@ Theme Name: NEXXUS
 Theme URI: https://github.com/jmgm1763-beep/jenny-secretaria
 Author: Josep M. González · Consultor Inmobiliario
 Description: Web corporativa de NEXXUS · Real Estate y construcción industrializada. Página única construida a partir del Dossier Corporativo (Ed. 01) y del Manual de Identidad v1.0: azul noche, acentos en azul tecnológico, tipografía Montserrat y esquemas técnicos vectoriales. Incluye formulario de contacto propio, sin plugins ni llamadas a servicios externos.
-Version: 1.13.1
+Version: 1.14.0
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
@@ -1591,4 +1591,36 @@ h2 { font-size: clamp(2rem, 4.2vw, 3.375rem); letter-spacing: -.025em; line-heig
 	.acards, .reviews__list { grid-template-columns: 1fr; }
 	.news__head .btn, .reviews__foot .btn { width: 100%; }
 	.faq__item summary { font-size: 1rem; }
+}
+
+/* ---------- v1.14 · Ajustes de presentación ---------- */
+/* Menú: nunca desborda la pantalla. */
+.site-nav ul { flex-wrap: nowrap; }
+.site-nav a { white-space: nowrap; }
+
+/* Destacado flotante más compacto; se aparta en formularios y pie. */
+.promo { transition: opacity .3s ease, transform .3s ease, visibility .3s; }
+@media (min-width: 721px) {
+	.promo { width: 300px; }
+	.promo__img { aspect-ratio: 16 / 8; }
+	.promo__body { padding: 12px 16px 14px; }
+	.promo__title { font-size: .9375rem; }
+	.promo__figs { display: none; }
+}
+.promo.is-away { opacity: 0; visibility: hidden; transform: translateY(16px); pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .promo { transition: none; } }
+
+/* Proyectos del ecosistema. */
+.projects__note { margin: 12px 0 0; max-width: 56ch; color: var(--ink-soft); font-size: 1rem; }
+.projects__more { margin: clamp(36px, 5vw, 56px) 0 0; text-align: center; }
+.projects-page { padding-top: clamp(48px, 6vw, 80px); }
+
+/* Retrato del consultor. */
+.contact__portrait { display: block; width: 112px; height: 112px; margin: 0 0 20px; border-radius: 50%; object-fit: cover; border: 3px solid var(--cyan); }
+.author__photo { display: block; width: 88px; height: 88px; margin: 0 0 16px; border-radius: 50%; object-fit: cover; border: 3px solid var(--cyan); }
+@media (max-width: 720px) {
+	.promo__meta { display: none; }
+	.promo__title { font-size: .875rem; }
+	.promo__body { padding-top: 10px; padding-bottom: 10px; gap: 2px; }
+	.has-fab .promo__img { min-height: 88px; }
 }

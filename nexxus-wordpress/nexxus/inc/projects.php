@@ -38,7 +38,7 @@ function nexxus_register_projects() {
 			'public'              => true,
 			'publicly_queryable'  => true,
 			'show_in_nav_menus'   => false,
-			'has_archive'         => false,
+			'has_archive'         => 'proyectos',
 			'rewrite'             => array(
 				'slug'       => 'proyecto',
 				'with_front' => false,
@@ -332,3 +332,54 @@ function nexxus_project_facts( $post_id ) {
 function nexxus_project_has_detail( $post ) {
 	return '' !== trim( (string) $post->post_content ) || nexxus_project_facts( $post->ID );
 }
+
+/**
+ * Dirección del listado completo de proyectos.
+ */
+function nexxus_projects_url() {
+	$url = get_post_type_archive_link( 'nexxus_proyecto' );
+	return $url ? $url : home_url( '/proyectos/' );
+}
+
+/**
+ * Títulos escritos en MAYÚSCULAS: se muestran con mayúscula inicial en cada palabra,
+ * salvo artículos y preposiciones. Los títulos ya escritos con normalidad no se tocan.
+ */
+function nexxus_nice_title( $title ) {
+	$title = trim( wp_strip_all_tags( (string) $title ) );
+	if ( '' === $title || mb_strtoupper( $title, 'UTF-8' ) !== $title || ! preg_match( '/\p{Lu}{3,}/u', $title ) ) {
+		return $title;
+	}
+	$small = array( 'a', 'al', 'con', 'de', 'del', 'e', 'el', 'en', 'la', 'las', 'los', 'o', 'para', 'por', 'sin', 'u', 'un', 'una', 'y' );
+	$keep  = array( 'NEXXUS', 'REMAGIN', 'CUALIMETAL', 'LGSF', 'SFS', 'BTR', 'II', 'III', 'IV' );
+	$words = preg_split( '/(\s+)/u', $title, -1, PREG_SPLIT_DELIM_CAPTURE );
+	$first = true;
+	foreach ( $words as $i => $w ) {
+		if ( '' === trim( $w ) ) {
+			continue;
+		}
+		if ( in_array( $w, $keep, true ) ) {
+			$first = false;
+			continue;
+		}
+		$low = mb_strtolower( $w, 'UTF-8' );
+		if ( ! $first && in_array( $low, $small, true ) ) {
+			$words[ $i ] = $low;
+		} else {
+			$words[ $i ] = mb_strtoupper( mb_substr( $low, 0, 1, 'UTF-8' ), 'UTF-8' ) . mb_substr( $low, 1, null, 'UTF-8' );
+		}
+		$first = false;
+	}
+	return implode( '', $words );
+}
+
+/**
+ * Aplica el formato de título a los proyectos en toda la parte pública.
+ */
+function nexxus_project_title_filter( $title, $post_id = 0 ) {
+	if ( is_admin() || ! $post_id || 'nexxus_proyecto' !== get_post_type( $post_id ) ) {
+		return $title;
+	}
+	return nexxus_nice_title( $title );
+}
+add_filter( 'the_title', 'nexxus_project_title_filter', 10, 2 );

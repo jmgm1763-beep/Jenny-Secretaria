@@ -369,6 +369,17 @@
 
 	timer = setTimeout(show, 6000);
 	window.addEventListener('scroll', onScroll, { passive: true });
+
+	// Se aparta mientras el visitante está en un formulario o en el pie, para no tapar nada.
+	if ('IntersectionObserver' in window) {
+		var zones = document.querySelectorAll('#contacto, #club-deal form, .site-footer');
+		var visible = new Set();
+		var away = new IntersectionObserver(function (entries) {
+			entries.forEach(function (en) { if (en.isIntersecting) { visible.add(en.target); } else { visible.delete(en.target); } });
+			box.classList.toggle('is-away', visible.size > 0);
+		}, { threshold: 0.05 });
+		zones.forEach(function (z) { away.observe(z); });
+	}
 })();
 
 /* v1.13 · Medición de clics en llamada y WhatsApp (si hay Google Analytics o Tag Manager). */
