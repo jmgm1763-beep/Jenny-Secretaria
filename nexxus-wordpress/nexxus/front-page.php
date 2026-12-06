@@ -497,6 +497,18 @@ $nexxus_poster = absint( get_theme_mod( 'nexxus_img_hero', 0 ) ) ? wp_get_attach
 					<a href="<?php echo esc_attr( 'mailto:' . antispambot( $nexxus_email ) ); ?>"><?php echo esc_html( antispambot( $nexxus_email ) ); ?></a>
 				</p>
 			</div>
+
+			<?php $nexxus_requests = nexxus_request_pages(); ?>
+			<?php if ( $nexxus_requests ) : ?>
+				<nav class="requests" aria-labelledby="requests-t">
+					<p class="contact__label" id="requests-t">Solicitudes directas</p>
+					<ul>
+						<?php foreach ( $nexxus_requests as $nexxus_rq ) : ?>
+							<li><a href="<?php echo esc_url( $nexxus_rq['url'] ); ?>"><strong><?php echo esc_html( $nexxus_rq['title'] ); ?></strong><span><?php echo esc_html( $nexxus_rq['text'] ); ?></span></a></li>
+						<?php endforeach; ?>
+					</ul>
+				</nav>
+			<?php endif; ?>
 		</div>
 
 		<form class="contact__form" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">

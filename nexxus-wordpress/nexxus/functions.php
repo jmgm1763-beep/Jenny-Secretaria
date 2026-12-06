@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'NEXXUS_VERSION', '1.14.0' );
+define( 'NEXXUS_VERSION', '1.14.1' );
 
 require get_template_directory() . '/inc/content.php';
 require get_template_directory() . '/inc/illustrations.php';
@@ -794,6 +794,32 @@ function nexxus_portrait( $class = 'portrait', $size = 'medium' ) {
 		return '';
 	}
 	return wp_get_attachment_image( $id, $size, false, array( 'class' => $class, 'loading' => 'lazy', 'alt' => nexxus_opt( 'contact_name' ) . ', ' . nexxus_opt( 'contact_role' ) ) );
+}
+
+/**
+ * Páginas de solicitud (formularios específicos) que se muestran en la sección de contacto.
+ * Solo aparecen las que están publicadas.
+ */
+function nexxus_request_pages() {
+	$list = array(
+		'solicitud-estudio-proyecto' => array( 'Estudio de proyecto', 'Viviendas, edificio o equipamiento con sistema industrializado.' ),
+		'solicitud-estudio-nave'     => array( 'Estudio de nave', 'Nave industrial, logística o agroindustrial llave en mano.' ),
+		'estudio-municipal'          => array( 'Vivienda o equipamiento municipal', 'Para ayuntamientos y entidades públicas.' ),
+		'busco-activo'               => array( 'Busco un activo', 'Suelo, nave o edificio para invertir o para su actividad.' ),
+		'vender-alquilar-activo'     => array( 'Vender o alquilar mi activo', 'Comercialización discreta, sin publicar en portales.' ),
+	);
+	$out = array();
+	foreach ( $list as $slug => $d ) {
+		$page = get_page_by_path( $slug );
+		if ( $page && 'publish' === $page->post_status ) {
+			$out[] = array(
+				'url'   => get_permalink( $page ),
+				'title' => $d[0],
+				'text'  => $d[1],
+			);
+		}
+	}
+	return $out;
 }
 
 function nexxus_hero_video() {

@@ -106,6 +106,7 @@ En `fotos` ponga enlaces de Drive (compartidos como «cualquiera con el enlace»
 - **Retrato profesional**: nuevo hueco en Personalizar → NEXXUS · Imágenes. Se muestra en Contacto, en cada artículo y en los datos para Google.
 - **Franja de «Quiénes somos»**: si la imagen mide menos de 1.200 px de ancho no se muestra, para evitar imágenes pixeladas.
 - **Destacado flotante** más compacto. Se aparta al llegar a un formulario o al pie.
+- **Solicitudes directas** (desde la 1.14.1): en la sección Contacto, enlaces a las páginas de formulario publicadas (estudio de proyecto, estudio de nave, vivienda o equipamiento municipal, busco un activo, vender o alquilar mi activo). Si una página no está publicada, su enlace no aparece.
 
 ## Antes de publicar
 
