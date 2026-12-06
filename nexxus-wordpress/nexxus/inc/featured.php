@@ -155,7 +155,7 @@ function nexxus_featured_render() {
 			<a class="promo__item" href="<?php echo esc_url( $it['url'] ); ?>"<?php echo $i ? ' hidden' : ''; ?>>
 				<span class="promo__img<?php echo $it['img'] ? '' : ' promo__img--empty'; ?>">
 					<?php if ( $it['img'] ) : ?>
-						<img src="<?php echo esc_url( $it['img'] ); ?>" alt="" loading="lazy" width="480" height="360">
+						<img src="<?php echo esc_url( $it['img'] ); ?>" alt="<?php echo esc_attr( $it['title'] ); ?>" loading="lazy" width="480" height="360">
 					<?php else : ?>
 						<?php echo nexxus_isotipo( 'isotipo' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 					<?php endif; ?>

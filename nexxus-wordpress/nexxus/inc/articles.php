@@ -158,11 +158,11 @@ function nexxus_article_schema() {
 			'@id'      => $home . '#josep-m-gonzalez',
 			'name'     => nexxus_opt( 'contact_name' ),
 			'jobTitle' => nexxus_opt( 'contact_role' ),
-			'url'      => $home,
+			'url'      => nexxus_author_url(),
 		),
 		'publisher'        => array(
 			'@type' => 'Organization',
-			'@id'   => $home . '#nexxus-advisor',
+			'@id'   => $home . '#organization',
 			'name'  => 'NEXXUS Advisor',
 			'logo'  => array(
 				'@type' => 'ImageObject',
@@ -241,6 +241,10 @@ function nexxus_blocks_from( $parts ) {
 				$items .= '<!-- wp:list-item --><li>' . wp_kses( $li, array( 'strong' => array() ) ) . '</li><!-- /wp:list-item -->';
 			}
 			$html .= '<!-- wp:list --><ul class="wp-block-list">' . $items . "</ul><!-- /wp:list -->\n\n";
+		} elseif ( 'faq' === $type ) {
+			foreach ( $value as $qa ) {
+				$html .= '<!-- wp:details {"className":"faq__item"} --><details class="wp-block-details faq__item"><summary>' . esc_html( $qa[0] ) . '</summary><!-- wp:paragraph --><p>' . wp_kses( $qa[1], array( 'strong' => array() ) ) . "</p><!-- /wp:paragraph --></details><!-- /wp:details -->\n\n";
+			}
 		} elseif ( 'src' === $type ) {
 			$items = '';
 			foreach ( $value as $s ) {

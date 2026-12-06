@@ -17,7 +17,7 @@ while ( have_posts() ) :
 		<header class="phero<?php echo has_post_thumbnail() ? ' phero--photo' : ''; ?>">
 			<?php if ( has_post_thumbnail() ) : ?>
 				<figure class="phero__bg">
-					<?php the_post_thumbnail( 'nexxus-hero', array( 'loading' => 'eager', 'fetchpriority' => 'high', 'sizes' => '100vw', 'alt' => '' ) ); ?>
+					<?php the_post_thumbnail( 'nexxus-hero', array( 'loading' => 'eager', 'fetchpriority' => 'high', 'sizes' => '100vw' ) ); ?>
 				</figure>
 			<?php endif; ?>
 			<div class="wrap phero__in">
@@ -45,7 +45,7 @@ while ( have_posts() ) :
 					echo $nexxus_face ? $nexxus_face : nexxus_isotipo(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 					?>
 					<p class="author__label">Sobre el autor</p>
-					<p class="author__name"><?php echo esc_html( nexxus_opt( 'contact_name' ) ); ?></p>
+					<p class="author__name"><a href="<?php echo esc_url( nexxus_author_url() ); ?>" rel="author"><?php echo esc_html( nexxus_opt( 'contact_name' ) ); ?></a></p>
 					<p class="author__role"><?php echo esc_html( nexxus_opt( 'contact_role' ) ); ?> · NEXXUS Advisor</p>
 					<p class="author__bio"><?php echo esc_html( nexxus_author_bio() ); ?></p>
 				</div>

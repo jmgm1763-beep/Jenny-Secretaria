@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'NEXXUS_VERSION', '1.14.1' );
+define( 'NEXXUS_VERSION', '1.15.0' );
 
 require get_template_directory() . '/inc/content.php';
 require get_template_directory() . '/inc/illustrations.php';
@@ -23,6 +23,8 @@ require get_template_directory() . '/inc/featured.php';
 require get_template_directory() . '/inc/sync.php';
 require get_template_directory() . '/inc/articles.php';
 require get_template_directory() . '/inc/articles-seed.php';
+require get_template_directory() . '/inc/services.php';
+require get_template_directory() . '/inc/services-seed.php';
 require get_template_directory() . '/inc/seo.php';
 require get_template_directory() . '/inc/reviews.php';
 require get_template_directory() . '/inc/quick-contact.php';
@@ -150,7 +152,7 @@ function nexxus_document_title( $parts ) {
 	}
 	if ( is_front_page() ) {
 		$parts['title']   = 'NEXXUS Advisor';
-		$parts['tagline'] = 'Real Estate y construcción industrializada';
+		$parts['tagline'] = 'Consultoría inmobiliaria y construcción industrializada';
 		unset( $parts['site'] );
 	} elseif ( isset( $parts['site'] ) ) {
 		// En el resto de páginas, la marca y no el título guardado en Ajustes > Generales.
@@ -487,6 +489,7 @@ function nexxus_customize( $wp_customize ) {
 		'gplace_id'     => array( '', 'sanitize_text_field', 'text', 'Google · Place ID del Perfil de Empresa', 'Empieza por «ChIJ…». Se obtiene en el buscador de Place ID de Google Maps Platform.' ),
 		'gplaces_key'   => array( '', 'sanitize_text_field', 'password', 'Google · Clave de la API de Places', 'Restrinja la clave a «Places API (New)». Se usa solo desde el servidor y nunca se muestra al visitante.' ),
 		'same_as'       => array( '', 'sanitize_textarea_field', 'textarea', 'Perfiles externos de la empresa', 'Una dirección por línea: LinkedIn, Perfil de Empresa de Google, etc. Ayuda a buscadores e IA a identificar la marca.' ),
+		'author_same_as' => array( '', 'sanitize_textarea_field', 'textarea', 'Perfiles personales del autor', 'Una dirección por línea: su perfil de LinkedIn y otros perfiles profesionales. Refuerza la autoría ante Google y la IA.' ),
 		'author_bio'    => array( '', 'sanitize_textarea_field', 'textarea', 'Sobre el autor (artículos)', 'Texto breve que aparece al pie de cada artículo. Vacío: texto por defecto.' ),
 		'og_fallback'   => array( true, 'wp_validate_boolean', 'checkbox', 'Imagen corporativa al compartir en redes', 'Añade la imagen de NEXXUS (o la imagen principal de cada ficha) cuando se comparte un enlace.' ),
 	);
@@ -751,7 +754,11 @@ function nexxus_photo( $key, $size, $class, $caption = '' ) {
 			return '';
 		}
 	}
-	$img  = wp_get_attachment_image( $id, $size, false, array( 'loading' => 'lazy' ) );
+	$attr = array( 'loading' => 'lazy' );
+	if ( $caption && ! trim( (string) get_post_meta( $id, '_wp_attachment_image_alt', true ) ) ) {
+		$attr['alt'] = $caption;
+	}
+	$img  = wp_get_attachment_image( $id, $size, false, $attr );
 	$full = wp_get_attachment_image_url( $id, 'full' );
 	if ( ! $img || ! $full ) {
 		return '';

@@ -3,7 +3,7 @@ Theme Name: NEXXUS
 Theme URI: https://github.com/jmgm1763-beep/jenny-secretaria
 Author: Josep M. González · Consultor Inmobiliario
 Description: Web corporativa de NEXXUS · Real Estate y construcción industrializada. Página única construida a partir del Dossier Corporativo (Ed. 01) y del Manual de Identidad v1.0: azul noche, acentos en azul tecnológico, tipografía Montserrat y esquemas técnicos vectoriales. Incluye formulario de contacto propio, sin plugins ni llamadas a servicios externos.
-Version: 1.14.1
+Version: 1.15.0
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
@@ -242,7 +242,10 @@ a:hover { text-decoration-color: var(--cyan); }
 
 .hero .eyebrow { color: var(--cyan); }
 
-.hero h1 {
+.hero .hero__title {
+	margin: 0;
+	font-weight: 800;
+	text-wrap: balance;
 	font-size: clamp(2.25rem, 5.2vw, 4.25rem);
 	line-height: 1.04;
 	letter-spacing: -.025em;
@@ -807,7 +810,7 @@ h2 { font-size: clamp(2rem, 4.2vw, 3.375rem); letter-spacing: -.025em; line-heig
 
 .hero__in { min-height: calc(100svh - var(--header-h)); padding-block: clamp(56px, 8vw, 112px); }
 .hero__in { grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); }
-.hero h1 { font-size: clamp(2.5rem, 5.4vw, 4.5rem); line-height: 1.02; letter-spacing: -.03em; }
+.hero .hero__title { font-size: clamp(2.5rem, 5.4vw, 4.5rem); line-height: 1.02; letter-spacing: -.03em; }
 .hero__lead { max-width: 30em; margin-top: 32px; }
 .hero__actions { margin-top: 48px; }
 
@@ -1633,3 +1636,46 @@ h2 { font-size: clamp(2rem, 4.2vw, 3.375rem); letter-spacing: -.025em; line-heig
 .requests a:hover, .requests a:focus-visible { border-color: var(--cyan); background: rgba(0, 174, 239, .08); }
 .requests strong { font-size: .9375rem; font-weight: 700; }
 .requests span { color: var(--silver); font-size: .8125rem; line-height: 1.45; }
+
+/* ==========================================================================
+   v1.15 · Servicios, perfil del autor y posicionamiento
+   ========================================================================== */
+.hero h1.hero__kw { font-size: .75rem; font-weight: 700; line-height: 1.4; letter-spacing: .16em; }
+
+.line__more { margin: 18px 0 0; }
+.line__more a { color: inherit; font-weight: 700; font-size: .875rem; text-decoration: none; border-bottom: 2px solid var(--cyan); padding-bottom: 2px; }
+.line__more a::after { content: " →"; color: var(--cyan); }
+
+.scards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.scard { display: flex; flex-direction: column; padding: 32px; border: 1px solid var(--rule); background: var(--white); transition: border-color .2s; }
+.scard:hover { border-color: var(--cyan); }
+.scard__line { margin: 0 0 10px; color: var(--navy-soft); font-size: .6875rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.scard h3 { font-size: 1.375rem; font-weight: 800; line-height: 1.25; letter-spacing: -.01em; }
+.scard h3 a { color: var(--navy); text-decoration: none; }
+.scard h3 a:hover { text-decoration: underline; text-decoration-color: var(--cyan); text-decoration-thickness: 2px; }
+.scard__ex { margin: 14px 0 20px; color: var(--ink-soft); }
+.scard__more { margin: auto 0 0; }
+.scard__more a { color: var(--navy); font-weight: 700; font-size: .875rem; text-decoration: none; border-bottom: 2px solid var(--cyan); padding-bottom: 2px; }
+.scard__more a::after { content: " →"; color: var(--cyan); }
+
+.article__body details { border-bottom: 1px solid var(--rule); }
+.article__body details:first-of-type { border-top: 1px solid var(--rule); }
+.article__body details summary { position: relative; display: block; padding: 20px 44px 20px 0; font-weight: 700; line-height: 1.4; cursor: pointer; list-style: none; }
+.article__body details summary::-webkit-details-marker { display: none; }
+.article__body details summary::after { content: ""; position: absolute; right: 8px; top: 50%; width: 9px; height: 9px; border-right: 2px solid var(--cyan); border-bottom: 2px solid var(--cyan); transform: translateY(-70%) rotate(45deg); }
+.article__body details[open] summary::after { transform: translateY(-20%) rotate(-135deg); }
+.article__body details p { margin: 0 0 20px; color: var(--ink-soft); }
+.article__body details summary:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
+
+.service .article__side .author { margin-top: 24px; }
+.author__name a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--cyan); }
+
+.profile__head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 40px; align-items: end; }
+.profile__photo { width: clamp(160px, 22vw, 280px); aspect-ratio: 4 / 5; object-fit: cover; }
+
+@media (max-width: 720px) {
+	.scards { grid-template-columns: 1fr; }
+	.scard { padding: 24px; }
+	.profile__head { grid-template-columns: 1fr; }
+	.profile__photo { width: 160px; order: -1; }
+}

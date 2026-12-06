@@ -18,6 +18,7 @@ if ( get_theme_mod( 'nexxus_club_show', true ) ) {
 }
 $nexxus_props_on = (bool) nexxus_get_assets( 1 );
 $nexxus_news_on  = (bool) nexxus_get_articles( 1 );
+$nexxus_serv_on  = (bool) nexxus_get_services();
 ?>
 <!doctype html>
 <html <?php language_attributes(); ?>>
@@ -45,7 +46,8 @@ $nexxus_news_on  = (bool) nexxus_get_articles( 1 );
 		<nav class="site-nav" id="menu-principal" aria-label="Principal">
 			<ul>
 				<?php foreach ( $nexxus_nav as $nexxus_id => $nexxus_label ) : ?>
-					<li><a href="<?php echo esc_url( nexxus_anchor( $nexxus_id ) ); ?>"><?php echo esc_html( $nexxus_label ); ?></a></li>
+					<?php $nexxus_href = ( 'lineas' === $nexxus_id && $nexxus_serv_on ) ? nexxus_services_url() : nexxus_anchor( $nexxus_id ); ?>
+					<li><a href="<?php echo esc_url( $nexxus_href ); ?>"><?php echo esc_html( $nexxus_label ); ?></a></li>
 				<?php endforeach; ?>
 				<?php if ( $nexxus_props_on ) : ?>
 					<li class="site-nav__props"><a href="<?php echo esc_url( nexxus_properties_url() ); ?>"<?php echo is_post_type_archive( 'nexxus_activo' ) || is_singular( 'nexxus_activo' ) ? ' aria-current="page"' : ''; ?>>Properties</a></li>

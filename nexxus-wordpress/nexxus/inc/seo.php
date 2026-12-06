@@ -80,7 +80,7 @@ function nexxus_schema_graph() {
 
 	$org = array(
 		'@type'              => array( 'Organization', 'ProfessionalService' ),
-		'@id'                => $home . '#nexxus-advisor',
+		'@id'                => $home . '#organization',
 		'name'               => 'NEXXUS Advisor',
 		'url'                => $home,
 		'logo'               => get_template_directory_uri() . '/assets/img/og-nexxus.jpg',
@@ -119,10 +119,14 @@ function nexxus_schema_graph() {
 		'name'        => nexxus_opt( 'contact_name' ),
 		'jobTitle'    => nexxus_opt( 'contact_role' ),
 		'telephone'   => $tel,
-		'worksFor'    => array( '@id' => $home . '#nexxus-advisor' ),
+		'worksFor'    => array( '@id' => $home . '#organization' ),
 		'description' => function_exists( 'nexxus_author_bio' ) ? nexxus_author_bio() : '',
-		'url'         => $home,
+		'url'         => nexxus_author_url(),
 	);
+	$person_same = nexxus_author_same_as();
+	if ( $person_same ) {
+		$person['sameAs'] = $person_same;
+	}
 	$face = absint( get_theme_mod( 'nexxus_img_retrato', 0 ) );
 	if ( $face ) {
 		$person['image'] = wp_get_attachment_image_url( $face, 'medium_large' );
@@ -237,6 +241,14 @@ function nexxus_llms_body() {
 		$out .= '- **' . $line['title'] . '** (' . $line['tag'] . '): ' . implode( '; ', $items ) . "\n";
 	}
 
+	$services = function_exists( 'nexxus_get_services' ) ? nexxus_get_services() : array();
+	if ( $services ) {
+		$out .= "\n## Servicios (páginas con detalle y preguntas frecuentes)\n\n";
+		foreach ( $services as $s ) {
+			$out .= '- [' . wp_strip_all_tags( get_the_title( $s ) ) . '](' . get_permalink( $s ) . '): ' . nexxus_article_excerpt( $s ) . "\n";
+		}
+	}
+
 	$out .= "\n## Ecosistema de partners\n\n";
 	foreach ( nexxus_partners() as $p ) {
 		$out .= '- **' . $p['name'] . '** (' . $p['kind'] . '): ' . $p['role'] . "\n";
@@ -263,7 +275,7 @@ function nexxus_llms_body() {
 	}
 
 	$out .= "## Contacto\n\n";
-	$out .= '- ' . nexxus_opt( 'contact_name' ) . ', ' . nexxus_opt( 'contact_role' ) . "\n";
+	$out .= '- ' . nexxus_opt( 'contact_name' ) . ', ' . nexxus_opt( 'contact_role' ) . ( nexxus_author_page() ? ' ([perfil](' . nexxus_author_url() . '))' : '' ) . "\n";
 	$out .= '- Teléfono y WhatsApp: ' . $phone . "\n";
 	$out .= '- Web: ' . $home . "\n";
 	return $out;

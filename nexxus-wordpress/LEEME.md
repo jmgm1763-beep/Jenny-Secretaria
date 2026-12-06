@@ -127,3 +127,26 @@ Portada · Quiénes somos · El modelo (5 fases) · Líneas de negocio (A, B, C)
 ---
 
 Josep M. González · Consultor Inmobiliario · +34 696 94 55 85
+
+## Versión 1.15: posicionamiento en Google y en asistentes de IA
+
+**Novedades**
+- **Páginas de servicio** con dirección propia (`/servicios/…`): naves industriales llave en mano, edificación residencial en steel frame (LGSF), vivienda pública para ayuntamientos y consultoría de activos. Cada una incluye preguntas frecuentes (bloque «Detalles»), datos estructurados Service y FAQPage, obras de su línea y el formulario correspondiente. El menú «Servicios» lleva a `/servicios/` y cada línea de la portada enlaza a su página.
+- **Página «Sobre Josep M. González»** (plantilla «Autor»), con datos ProfilePage. Los artículos y los datos estructurados apuntan a ella.
+- **Encabezado principal** con palabras clave («Consultoría inmobiliaria y construcción industrializada»). El eslogan se mantiene con el mismo aspecto.
+- **Una sola ficha de empresa**: el tema usa el mismo identificador que el plugin de SEO (`#organization`) y Google las fusiona.
+- **Textos alternativos** automáticos en las imágenes (los de la biblioteca de medios o el título del contenido).
+- **Activos sin fotografía** fuera del índice de Google (noindex, follow) hasta que tengan imágenes.
+- `llms.txt` incluye los servicios y el perfil del autor.
+- **Aviso en el escritorio** si existe un `robots.txt` físico que anula el del tema.
+
+**Qué hacer tras instalar**
+1. Ir a Ajustes > Enlaces permanentes y pulsar «Guardar». Después, vaciar la caché del hosting.
+2. En el Escritorio, pulsar **«Crear páginas (borrador)»**. Revisar los 4 servicios en *Servicios* y publicarlos.
+3. Completar los textos **[COMPLETAR…]** de la página «Sobre Josep M. González» y publicarla.
+4. En Personalizar > NEXXUS · Contacto rápido, reseñas y SEO: añadir el perfil de LinkedIn en **«Perfiles personales del autor»**.
+5. Añadir una imagen principal a cada servicio, si se dispone de ella.
+6. En BeyondSEO:
+   - Título de portada: «NEXXUS Advisor · Consultoría inmobiliaria y construcción industrializada».
+   - Revisar el robots.txt: debe incluir `Sitemap: https://nexxusadvisor.com/sitemap.xml`.
+   - Excluir del mapa del sitio los activos sin fotografía.

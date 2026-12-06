@@ -35,8 +35,8 @@ $nexxus_poster = absint( get_theme_mod( 'nexxus_img_hero', 0 ) ) ? wp_get_attach
 	<?php endif; ?>
 	<div class="wrap hero__in">
 		<div class="hero__text">
-			<p class="eyebrow">Real Estate &amp; construcción industrializada</p>
-			<h1 id="hero-t"><?php echo esc_html( nexxus_opt( 'hero_title' ) ); ?></h1>
+			<h1 class="eyebrow hero__kw" id="hero-t">Consultoría inmobiliaria y construcción industrializada</h1>
+			<p class="hero__title"><?php echo esc_html( nexxus_opt( 'hero_title' ) ); ?></p>
 			<p class="hero__lead"><?php echo esc_html( nexxus_opt( 'hero_text' ) ); ?></p>
 			<div class="hero__actions">
 				<a class="btn" href="#contacto">Hablemos de su proyecto</a>
@@ -149,6 +149,10 @@ $nexxus_poster = absint( get_theme_mod( 'nexxus_img_hero', 0 ) ) ? wp_get_attach
 							<?php endif; ?>
 						<?php endforeach; ?>
 					</ul>
+					<?php $nexxus_surl = nexxus_service_url_for_line( $nexxus_l['letter'] ); ?>
+					<?php if ( $nexxus_surl ) : ?>
+						<p class="line__more"><a href="<?php echo esc_url( $nexxus_surl ); ?>">Ver el servicio<span class="screen-reader-text">: <?php echo esc_html( $nexxus_l['title'] ); ?></span></a></p>
+					<?php endif; ?>
 					<?php if ( ! empty( $nexxus_l['cta'] ) ) : ?>
 						<p class="line__cta"><a class="btn btn--sm" href="#contacto" data-tipo="<?php echo esc_attr( $nexxus_l['cta'][1] ); ?>"><?php echo esc_html( $nexxus_l['cta'][0] ); ?></a></p>
 					<?php endif; ?>
