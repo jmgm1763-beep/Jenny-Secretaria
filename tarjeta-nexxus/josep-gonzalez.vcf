@@ -1,9 +1,12 @@
 BEGIN:VCARD
 VERSION:3.0
-N:Gonzalez;Josep M;;;
-FN:Josep M Gonzalez
-ORG:NEXXUS
+N:González;Josep M.;;;
+FN:Josep M. González
+ORG:NEXXUS Advisor
 TITLE:Consultor Inmobiliario
 TEL;TYPE=CELL,VOICE:+34696945585
+EMAIL;TYPE=WORK,INTERNET:josep@nexxusadvisor.com
+EMAIL;TYPE=HOME,INTERNET:jmgm1763@gmail.com
+URL:https://nexxusadvisor.com
 NOTE:Partner de REMAGIN · CUALIMETAL · DS CONSULTORES
 END:VCARD
