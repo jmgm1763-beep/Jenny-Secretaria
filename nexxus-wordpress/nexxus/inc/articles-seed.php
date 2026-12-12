@@ -111,9 +111,9 @@ function nexxus_seed_articles_data() {
 			),
 		),
 		array(
-			'slug'    => 'ecosistema-remagin-cualimetal-ds-consultores',
-			'title'   => 'REMAGIN, CUALIMETAL y DS Consultores: un ecosistema para industrializar la vivienda y la industria',
-			'excerpt' => 'Industrializar un proyecto exige sistema, fábrica, montaje y financiación trabajando a la vez. Así se reparten el trabajo REMAGIN, CUALIMETAL, DS Consultores y DhHouse dentro del ecosistema que coordina NEXXUS Advisor.',
+			'slug'    => 'ecosistema-remagin-navexx-ds-consultores',
+			'title'   => 'REMAGIN, NAVEXX y DS Consultores: un ecosistema para industrializar la vivienda y la industria',
+			'excerpt' => 'Industrializar un proyecto exige sistema, fábrica, montaje y financiación trabajando a la vez. Así se reparten el trabajo REMAGIN, NAVEXX, DS Consultores y DhHouse dentro del ecosistema que coordina NEXXUS Advisor.',
 			'body'    => array(
 				array( 'p', 'Un proyecto industrializado no depende de una sola empresa. Necesita un sistema constructivo probado, una fábrica, equipos de montaje formados y una financiación que encaje con los pagos a fábrica. Cuando cada pieza la gestiona un proveedor distinto sin coordinación, aparecen los huecos entre empresas. <strong>NEXXUS Advisor existe para cerrar esos huecos</strong>: un único responsable desde el suelo hasta la entrega.' ),
 				array( 'h', 'REMAGIN: vivienda en altura con sistema LGSF' ),
@@ -128,14 +128,13 @@ function nexxus_seed_articles_data() {
 						'Referencias en España en Estepona, Fuengirola, Sevilla, Badajoz y Castellón.',
 					)
 				),
-				array( 'h', 'CUALIMETAL: naves y estructuras industriales' ),
-				array( 'p', 'CUALIMETAL construye el producto de la línea terciaria e industrial: naves logísticas y de producción, cubiertas para medianas, pabellones y estructuras fotovoltaicas, con fabricación propia y precio cerrado desde fábrica.' ),
+				array( 'h', 'NAVEXX: naves y estructuras industriales' ),
+				array( 'p', 'NAVEXX construye el producto de la línea terciaria e industrial: naves logísticas y de producción, cubiertas para medianas y pabellones, con estructura metálica fabricada en taller y precio cerrado desde fábrica.' ),
 				array(
 					'ul',
 					array(
-						'<strong>2.783 proyectos</strong> ejecutados y estructuras en <strong>53 países</strong>.',
-						'<strong>7 sistemas propios</strong> registrados y luces libres de hasta <strong>40 metros</strong>.',
 						'Ingeniería, fabricación y montaje, o supervisión del montaje, en un solo proveedor.',
+						'Naves industriales, logísticas y agroindustriales llave en mano.',
 					)
 				),
 				array( 'h', 'DS Consultores: ayudas públicas y relación con los ayuntamientos' ),
@@ -148,8 +147,8 @@ function nexxus_seed_articles_data() {
 					array(
 						'<strong>Origen del activo:</strong> búsqueda de suelo y activos, con Trading Habitat.',
 						'<strong>Viabilidad y financiación:</strong> DS Consultores y NEXXUS Advisor.',
-						'<strong>Ingeniería y sistema:</strong> REMAGIN en residencial y CUALIMETAL en industrial.',
-						'<strong>Fabricación y montaje:</strong> DhHouse y CUALIMETAL.',
+						'<strong>Ingeniería y sistema:</strong> REMAGIN en residencial y NAVEXX en industrial.',
+						'<strong>Fabricación y montaje:</strong> DhHouse y NAVEXX.',
 						'<strong>Comercialización y salida:</strong> venta o alquiler del producto terminado.',
 					)
 				),

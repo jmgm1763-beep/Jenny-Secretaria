@@ -49,7 +49,7 @@ function nexxus_faqs() {
 		array( '¿Qué ventajas tiene la construcción industrializada?', 'Una parte importante de la obra se fabrica en taller. Eso permite plazos de ejecución hasta un 50 % menores, un precio cerrado desde fábrica, más control de calidad y menos coste financiero, porque el capital está inmovilizado menos tiempo.' ),
 		array( '¿Hasta qué altura se puede construir con un sistema industrializado?', 'Con el sistema LGSF de REMAGIN, que cuenta con DAU 26/163 del ITeC, se pueden construir edificios residenciales de hasta 15 plantas: vivienda plurifamiliar, build to rent, residencias, hoteles y equipamientos.' ),
 		array( '¿Pueden ayudar a un ayuntamiento a promover vivienda pública?', 'Sí. Junto a DS Consultores identificamos las ayudas aplicables, como las del Plan Estatal de Vivienda 2026-2030, tramitamos la solicitud y su justificación, y aportamos el sistema industrializado y el equipo técnico para ejecutar el proyecto.' ),
-		array( '¿Construyen naves industriales llave en mano?', 'Sí. Diseñamos y construimos naves industriales, logísticas y agroindustriales con CUALIMETAL, que suma más de 2.783 proyectos ejecutados y luces libres de hasta 40 metros. Coordinamos el suelo, el proyecto y la construcción con un solo interlocutor.' ),
+		array( '¿Construyen naves industriales llave en mano?', 'Sí. Diseñamos y construimos naves industriales, logísticas y agroindustriales con NAVEXX, especialista del ecosistema en naves de estructura metálica industrializada. Coordinamos el suelo, el proyecto y la construcción con un solo interlocutor.' ),
 		array( '¿Qué es el Club Deal de NEXXUS?', 'Es una fórmula de coinversión en la que un grupo reducido de inversores participa en una operación inmobiliaria concreta. Cada inversor conoce el activo, el plan y los plazos antes de decidir. No es una oferta pública de inversión: el acceso es privado y está sujeto a verificación previa.' ),
 		array( '¿Cómo puedo contactar con NEXXUS Advisor?', 'Por teléfono o WhatsApp en el +34 696 94 55 85, o con el formulario de contacto de esta web. Le atiende directamente Josep M. González, consultor inmobiliario.' ),
 	);
@@ -145,13 +145,41 @@ function nexxus_schema_graph() {
 		);
 	}
 
+	$graph = array( $org, $person );
+	if ( ! nexxus_template_page( 'template-faq.php' ) ) {
+		$graph[] = $faq; // Sin página propia, las preguntas siguen declaradas en la portada.
+	}
 	$data = array(
 		'@context' => 'https://schema.org',
-		'@graph'   => array( $org, $person, $faq ),
+		'@graph'   => $graph,
 	);
 	echo '<script type="application/ld+json">' . wp_json_encode( $data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . "</script>\n";
 }
 add_action( 'wp_head', 'nexxus_schema_graph', 20 );
+
+/**
+ * Preguntas frecuentes en su página propia (FAQPage).
+ */
+function nexxus_faq_schema() {
+	if ( ! is_page_template( 'template-faq.php' ) ) {
+		return;
+	}
+	$faq = array(
+		'@context'   => 'https://schema.org',
+		'@type'      => 'FAQPage',
+		'@id'        => get_permalink() . '#preguntas-frecuentes',
+		'mainEntity' => array(),
+	);
+	foreach ( nexxus_faqs() as $f ) {
+		$faq['mainEntity'][] = array(
+			'@type'          => 'Question',
+			'name'           => $f[0],
+			'acceptedAnswer' => array( '@type' => 'Answer', 'text' => $f[1] ),
+		);
+	}
+	echo '<script type="application/ld+json">' . wp_json_encode( $faq, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . "</script>\n";
+}
+add_action( 'wp_head', 'nexxus_faq_schema', 20 );
 
 /**
  * Imagen para compartir en redes. Solo si el plugin de SEO no la gestiona ya.
@@ -256,6 +284,8 @@ function nexxus_llms_body() {
 
 	$out .= "\n## Páginas principales\n\n";
 	$out .= '- [Inicio](' . $home . "): presentación, modelo, líneas de negocio, ecosistema y contacto\n";
+	$out .= '- [Ecosistema](' . nexxus_ecosystem_url() . "): los cinco partners especialistas y lo que aporta cada uno\n";
+	$out .= '- [Preguntas frecuentes](' . nexxus_faq_url() . "): respuestas sobre el modelo, la construcción industrializada y el Club Deal\n";
 	$out .= '- [Club Deal](' . nexxus_opportunities_url() . "): oportunidades de coinversión inmobiliaria (acceso privado, no es oferta pública)\n";
 	if ( function_exists( 'nexxus_get_assets' ) && nexxus_get_assets( 1 ) ) {
 		$out .= '- [Properties](' . nexxus_properties_url() . "): activos en comercialización\n";

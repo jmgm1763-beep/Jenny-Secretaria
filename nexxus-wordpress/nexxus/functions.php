@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'NEXXUS_VERSION', '1.15.0' );
+define( 'NEXXUS_VERSION', '1.16.0' );
 
 require get_template_directory() . '/inc/content.php';
 require get_template_directory() . '/inc/illustrations.php';
@@ -25,6 +25,7 @@ require get_template_directory() . '/inc/articles.php';
 require get_template_directory() . '/inc/articles-seed.php';
 require get_template_directory() . '/inc/services.php';
 require get_template_directory() . '/inc/services-seed.php';
+require get_template_directory() . '/inc/upgrade.php';
 require get_template_directory() . '/inc/seo.php';
 require get_template_directory() . '/inc/reviews.php';
 require get_template_directory() . '/inc/quick-contact.php';
@@ -858,3 +859,55 @@ function nexxus_sanitize_interval( $value ) {
 function nexxus_hero_interval_ms() {
 	return nexxus_sanitize_interval( get_theme_mod( 'nexxus_hero_interval', 5 ) ) * 1000;
 }
+
+/**
+ * Titular con contraste tipográfico: primera parte en Light y el resto en ExtraBold.
+ * Se puede marcar el corte con «|» en el texto; si no, se corta antes de «desde» o «en».
+ */
+function nexxus_display_title( $text ) {
+	$text = trim( (string) $text );
+	if ( false !== strpos( $text, '|' ) ) {
+		list( $a, $b ) = array_map( 'trim', explode( '|', $text, 2 ) );
+	} elseif ( preg_match( '/^(.+?)\s+((?:desde|en)\s.+)$/u', $text, $m ) ) {
+		$a = $m[1];
+		$b = $m[2];
+	} else {
+		$words = preg_split( '/\s+/', $text );
+		$half  = (int) ceil( count( $words ) / 2 );
+		$a     = implode( ' ', array_slice( $words, 0, $half ) );
+		$b     = implode( ' ', array_slice( $words, $half ) );
+	}
+	return esc_html( $a ) . ( '' !== $b ? ' <b>' . esc_html( $b ) . '</b>' : '' );
+}
+
+/**
+ * Frase breve de cada línea de negocio para las tarjetas de portada.
+ */
+function nexxus_line_short( $letter ) {
+	$map = array(
+		'A' => 'Compra, venta, alquiler y puesta en valor de naves, suelo y parques de medianas.',
+		'B' => 'Vivienda plurifamiliar, build to rent, residencias y hoteles de hasta 15 plantas en steel frame.',
+		'C' => 'Vivienda asequible y equipamientos, con gestión de ayudas del Plan Estatal de Vivienda.',
+		'D' => 'Industriales, logísticas y agroindustriales, de la parcela a la entrega de llaves.',
+	);
+	$letter = strtoupper( (string) $letter );
+	return isset( $map[ $letter ] ) ? $map[ $letter ] : '';
+}
+
+/**
+ * Enlaces antiguos de la portada que ahora están en páginas propias (#club-deal, #preguntas-frecuentes…).
+ */
+function nexxus_old_anchors_script() {
+	if ( ! is_front_page() ) {
+		return;
+	}
+	$map = array(
+		'club-deal'            => nexxus_opportunities_url(),
+		'oportunidades-abiertas' => nexxus_opportunities_url(),
+		'preguntas-frecuentes' => nexxus_faq_url(),
+		'ventajas'             => nexxus_ecosystem_url(),
+		'como-trabajamos'      => nexxus_ecosystem_url(),
+	);
+	echo '<script>(function(m){var h=location.hash.slice(1);if(h&&m[h]){location.replace(m[h]);}})(' . wp_json_encode( $map ) . ");</script>\n";
+}
+add_action( 'wp_head', 'nexxus_old_anchors_script', 1 );

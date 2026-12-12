@@ -363,7 +363,7 @@ function nexxus_handle_seed_services() {
 	if ( ! current_user_can( 'edit_pages' ) || ! isset( $_POST['nexxus_seed_services_nonce'] ) || ! wp_verify_nonce( sanitize_key( wp_unslash( $_POST['nexxus_seed_services_nonce'] ) ), 'nexxus_seed_services' ) ) {
 		wp_die( 'No tiene permiso para esta acción.' );
 	}
-	$order = array( 'd' => 1, 'b' => 2, 'c' => 3, 'a' => 4 );
+	$order = array( 'a' => 1, 'b' => 2, 'c' => 3, 'd' => 4 );
 	foreach ( nexxus_seed_services_missing() as $s ) {
 		$id = wp_insert_post(
 			array(

@@ -91,7 +91,7 @@ En `fotos` ponga enlaces de Drive (compartidos como «cualquiera con el enlace»
 ## Contacto rápido, Análisis y actualidad, reseñas y SEO para IA (desde la versión 1.13)
 
 - **Botones flotantes de llamada y WhatsApp** en todas las páginas, abajo a la izquierda. Se configuran en Apariencia → Personalizar → «NEXXUS · Contacto rápido, reseñas y SEO» (número de WhatsApp y mensaje inicial). Si hay Google Analytics o Tag Manager, cada clic se registra como evento `contact_click`.
-- **Análisis y actualidad** (menú «Actualidad» del escritorio, dirección `/actualidad/`): artículos propios **sin fecha visible**. La fecha sí se declara a Google en los datos estructurados. En «Todos los artículos» aparece un botón para crear como **borrador** los tres artículos iniciales (Plan Estatal de Vivienda, financiación de la construcción industrializada y el ecosistema REMAGIN · CUALIMETAL · DS Consultores). Revíselos y pulse «Publicar». En cuanto haya uno publicado, aparece «Actualidad» en el menú y los tres últimos en la portada.
+- **Análisis y actualidad** (menú «Actualidad» del escritorio, dirección `/actualidad/`): artículos propios **sin fecha visible**. La fecha sí se declara a Google en los datos estructurados. En «Todos los artículos» aparece un botón para crear como **borrador** los tres artículos iniciales (Plan Estatal de Vivienda, financiación de la construcción industrializada y el ecosistema REMAGIN · NAVEXX · DS Consultores). Revíselos y pulse «Publicar». En cuanto haya uno publicado, aparece «Actualidad» en el menú y los tres últimos en la portada.
 - **Preguntas frecuentes** en la portada, con datos estructurados FAQPage.
 - **Reseñas de Google**: el bloque está oculto hasta que se rellenan el Place ID del Perfil de Empresa y una clave de la API de Places (New). Solo muestra reseñas reales, con su autor y la atribución a Google, y un botón «Déjenos su reseña».
 - **Visibilidad en buscadores e IA**: datos estructurados de la empresa y de su responsable (ámbito España), `/llms.txt` con el resumen del sitio, mapa del sitio y permisos para asistentes de IA en `robots.txt`, e imagen corporativa al compartir enlaces (1200 × 630).
@@ -150,3 +150,27 @@ Josep M. González · Consultor Inmobiliario · +34 696 94 55 85
    - Título de portada: «NEXXUS Advisor · Consultoría inmobiliaria y construcción industrializada».
    - Revisar el robots.txt: debe incluir `Sitemap: https://nexxusadvisor.com/sitemap.xml`.
    - Excluir del mapa del sitio los activos sin fotografía.
+
+## Versión 1.16: rediseño más ligero y marca NAVEXX
+
+**Qué cambia**
+
+- **Portada en siete bloques:** foto de portada con un titular corto y botón, cifras, quiénes somos con las cinco fases, las cuatro líneas de negocio como tarjetas grandes con foto (01 a 04, consultoría primero), proyectos, ecosistema con acceso al Club Deal, y actualidad con contacto.
+- **Estilo:** fondo blanco con detalles en plata. El azul noche queda para la cabecera, las cifras y el pie. Los titulares combinan Montserrat Light y ExtraBold.
+- **Páginas propias:** *Ecosistema* (partners y ventajas), *Club Deal* (oportunidades y formulario de alta en `/club-deal/`) y *Preguntas frecuentes*. El tema crea automáticamente las páginas Ecosistema y Preguntas frecuentes al activarse.
+- **Se elimina** la sección «Reglas entre partners».
+- **Enlaces antiguos:** las direcciones como `/#preguntas-frecuentes` o `/#club-deal` llevan solas a la página nueva.
+- **CUALIMETAL pasa a NAVEXX:** es un nombre comercial provisional para el especialista en naves de estructura metálica.
+  - Al activar la versión, el tema renombra el partner y sustituye el nombre en los proyectos, artículos, servicios y páginas.
+  - El artículo del ecosistema cambia de dirección y la antigua redirige sola.
+  - Se retiran las cifras de CUALIMETAL (proyectos, países, sistemas, metros de luz), porque no deben atribuirse a otra marca.
+  - Las imágenes que llevan «cualimetal» en el nombre del archivo dejan de mostrarse en la web.
+- **Imágenes:** se asignan las fotos actuales de la biblioteca a la portada y a las cuatro líneas. Los valores anteriores quedan guardados como copia por si hay que volver atrás.
+
+**Después de instalar**
+
+1. Abra **Ajustes → Enlaces permanentes** y pulse **Guardar cambios**.
+2. Vacíe la caché del hosting o del plugin de caché.
+3. Revise las páginas *Ecosistema* y *Preguntas frecuentes* (menú **Páginas**).
+4. En **Medios**, busque «cualimetal» y sustituya o borre esas imágenes. El escritorio muestra un aviso mientras queden.
+5. Antes de usar NAVEXX de forma definitiva, compruebe la disponibilidad de la marca en la OEPM y del dominio.

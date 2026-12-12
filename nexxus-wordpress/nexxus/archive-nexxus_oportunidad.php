@@ -58,7 +58,7 @@ $nexxus_open = count(
 			<div class="props-empty">
 				<?php echo nexxus_isotipo(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				<p>Estamos preparando las próximas operaciones. Déjenos sus datos y le avisaremos cuando se abra una.</p>
-				<a class="btn" href="<?php echo esc_url( nexxus_anchor( 'club-deal' ) ); ?>">Quiero recibir oportunidades</a>
+				<a class="btn" href="#club-deal">Quiero recibir oportunidades</a>
 			</div>
 		<?php endif; ?>
 
@@ -67,4 +67,7 @@ $nexxus_open = count(
 </section>
 
 <?php
+if ( get_theme_mod( 'nexxus_club_show', true ) ) {
+	get_template_part( 'parts/club', null, array( 'ops' => false ) );
+}
 get_footer();

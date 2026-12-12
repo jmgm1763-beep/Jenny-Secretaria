@@ -24,7 +24,7 @@ $nexxus_status_labels = array(
 	'en-proceso' => 'En proceso',
 );
 ?>
-<section class="section section--tint<?php echo $nexxus_home ? '' : ' projects-page'; ?>" id="proyectos" aria-labelledby="proyectos-t">
+<section class="section<?php echo ( ! isset( $args['tint'] ) || $args['tint'] ) ? ' section--tint' : ''; ?><?php echo $nexxus_home ? '' : ' projects-page'; ?>" id="proyectos" aria-labelledby="proyectos-t">
 	<div class="wrap">
 		<div class="section__head section__head--row reveal">
 			<div>

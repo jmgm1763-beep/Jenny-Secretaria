@@ -6,19 +6,26 @@
  */
 
 $nexxus_phone = nexxus_opt( 'contact_phone' );
-$nexxus_nav   = array(
-	'quienes-somos' => 'Quiénes somos',
-	'lineas'        => 'Servicios',
-);
-if ( nexxus_get_projects( 1 ) ) {
-	$nexxus_nav['proyectos'] = 'Proyectos';
-}
-if ( get_theme_mod( 'nexxus_club_show', true ) ) {
-	$nexxus_nav['club-deal'] = 'Club Deal';
-}
 $nexxus_props_on = (bool) nexxus_get_assets( 1 );
 $nexxus_news_on  = (bool) nexxus_get_articles( 1 );
 $nexxus_serv_on  = (bool) nexxus_get_services();
+$nexxus_nav      = array(
+	array( 'Quiénes somos', nexxus_anchor( 'quienes-somos' ), false ),
+	array( 'Servicios', $nexxus_serv_on ? nexxus_services_url() : nexxus_anchor( 'lineas' ), is_post_type_archive( 'nexxus_servicio' ) || is_singular( 'nexxus_servicio' ) ),
+);
+if ( nexxus_get_projects( 1 ) ) {
+	$nexxus_nav[] = array( 'Proyectos', nexxus_projects_url(), is_post_type_archive( 'nexxus_proyecto' ) || is_singular( 'nexxus_proyecto' ) );
+}
+$nexxus_nav[] = array( 'Ecosistema', nexxus_ecosystem_url(), is_page_template( 'template-ecosistema.php' ) );
+if ( get_theme_mod( 'nexxus_club_show', true ) ) {
+	$nexxus_nav[] = array( 'Club Deal', nexxus_opportunities_url(), is_post_type_archive( 'nexxus_oportunidad' ) || is_singular( 'nexxus_oportunidad' ) );
+}
+if ( $nexxus_props_on ) {
+	$nexxus_nav[] = array( 'Properties', nexxus_properties_url(), is_post_type_archive( 'nexxus_activo' ) || is_singular( 'nexxus_activo' ) );
+}
+if ( $nexxus_news_on ) {
+	$nexxus_nav[] = array( 'Actualidad', nexxus_articles_url(), is_post_type_archive( 'nexxus_articulo' ) || is_singular( 'nexxus_articulo' ) );
+}
 ?>
 <!doctype html>
 <html <?php language_attributes(); ?>>
@@ -45,16 +52,9 @@ $nexxus_serv_on  = (bool) nexxus_get_services();
 
 		<nav class="site-nav" id="menu-principal" aria-label="Principal">
 			<ul>
-				<?php foreach ( $nexxus_nav as $nexxus_id => $nexxus_label ) : ?>
-					<?php $nexxus_href = ( 'lineas' === $nexxus_id && $nexxus_serv_on ) ? nexxus_services_url() : nexxus_anchor( $nexxus_id ); ?>
-					<li><a href="<?php echo esc_url( $nexxus_href ); ?>"><?php echo esc_html( $nexxus_label ); ?></a></li>
+				<?php foreach ( $nexxus_nav as $nexxus_item ) : ?>
+					<li><a href="<?php echo esc_url( $nexxus_item[1] ); ?>"<?php echo $nexxus_item[2] ? ' aria-current="page"' : ''; ?>><?php echo esc_html( $nexxus_item[0] ); ?></a></li>
 				<?php endforeach; ?>
-				<?php if ( $nexxus_props_on ) : ?>
-					<li class="site-nav__props"><a href="<?php echo esc_url( nexxus_properties_url() ); ?>"<?php echo is_post_type_archive( 'nexxus_activo' ) || is_singular( 'nexxus_activo' ) ? ' aria-current="page"' : ''; ?>>Properties</a></li>
-				<?php endif; ?>
-				<?php if ( $nexxus_news_on ) : ?>
-					<li class="site-nav__props"><a href="<?php echo esc_url( nexxus_articles_url() ); ?>"<?php echo is_post_type_archive( 'nexxus_articulo' ) || is_singular( 'nexxus_articulo' ) ? ' aria-current="page"' : ''; ?>>Actualidad</a></li>
-				<?php endif; ?>
 				<li class="site-nav__phone"><a href="<?php echo esc_url( nexxus_tel_href( $nexxus_phone ) ); ?>"><?php echo esc_html( $nexxus_phone ); ?></a></li>
 				<li class="site-nav__cta"><a class="btn btn--sm" href="<?php echo esc_url( nexxus_anchor( 'contacto' ) ); ?>">Contacto</a></li>
 			</ul>

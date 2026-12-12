@@ -351,7 +351,7 @@ function nexxus_nice_title( $title ) {
 		return $title;
 	}
 	$small = array( 'a', 'al', 'con', 'de', 'del', 'e', 'el', 'en', 'la', 'las', 'los', 'o', 'para', 'por', 'sin', 'u', 'un', 'una', 'y' );
-	$keep  = array( 'NEXXUS', 'REMAGIN', 'CUALIMETAL', 'LGSF', 'SFS', 'BTR', 'II', 'III', 'IV' );
+	$keep  = array( 'NEXXUS', 'REMAGIN', 'NAVEXX', 'LGSF', 'SFS', 'BTR', 'II', 'III', 'IV' );
 	$words = preg_split( '/(\s+)/u', $title, -1, PREG_SPLIT_DELIM_CAPTURE );
 	$first = true;
 	foreach ( $words as $i => $w ) {

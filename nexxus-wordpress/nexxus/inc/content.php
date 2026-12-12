@@ -28,8 +28,8 @@ function nexxus_phases() {
 	return array(
 		array( 'Origen del activo', 'Búsqueda y captación de suelo, naves y activos terciarios. Valoración y análisis urbanístico.', array( 'Trading Habitat' ) ),
 		array( 'Viabilidad y financiación', 'Estudio económico, programas de ayudas, convenios municipales y tramitación.', array( 'DS Consultores', 'NEXXUS Advisor' ) ),
-		array( 'Ingeniería y sistema', 'Elección del sistema industrializado según el uso: residencial en altura o industrial.', array( 'REMAGIN', 'CUALIMETAL' ) ),
-		array( 'Fabricación y montaje', 'Producción en taller y montaje en obra con equipos formados y acreditados.', array( 'DhHouse', 'CUALIMETAL' ) ),
+		array( 'Ingeniería y sistema', 'Elección del sistema industrializado según el uso: residencial en altura o industrial.', array( 'REMAGIN', 'NAVEXX' ) ),
+		array( 'Fabricación y montaje', 'Producción en taller y montaje en obra con equipos formados y acreditados.', array( 'DhHouse', 'NAVEXX' ) ),
 		array( 'Comercialización y salida', 'Venta o alquiler del producto terminado y gestión de la salida del inversor.', array( 'Trading Habitat' ) ),
 	);
 }
@@ -82,7 +82,7 @@ function nexxus_lines() {
 			'lead'   => 'Diseñamos y construimos naves industriales, logísticas y agroindustriales con sistema industrializado, en plazos hasta un 50 % menores que la obra tradicional. Coordinamos el suelo, el proyecto y la construcción, para que trate con un solo interlocutor desde la elección de la parcela hasta la entrega de llaves.',
 			'items'  => array(
 				array( 'Para quién', 'Empresas que necesitan crecer, ampliar o trasladar su actividad; operadores logísticos; promotores de suelo industrial.' ),
-				array( 'Partner especialista', 'CUALIMETAL, más de 2.783 proyectos industriales ejecutados.' ),
+				array( 'Partner especialista', 'NAVEXX, naves de estructura metálica industrializada.' ),
 				array( 'Cómo empezamos', 'Nos cuenta su necesidad (superficie, altura, uso y plazo) y le preparamos una propuesta a medida.' ),
 			),
 			'cta'    => array( 'Solicitar propuesta', 'nave' ),
@@ -174,25 +174,19 @@ function nexxus_partners() {
 			),
 		),
 		array(
-			'id'       => 'cualimetal',
-			'name'     => 'CUALIMETAL',
-			'kind'     => 'Sistemas industriales',
-			'meta'     => 'Zaragoza · Desde 1993',
+			'id'       => 'navexx',
+			'name'     => 'NAVEXX',
+			'kind'     => 'Naves industriales',
+			'meta'     => 'Estructura metálica industrializada',
 			'lines'    => 'Línea D',
-			'intro'    => 'Fabricante zaragozano de edificios industriales de estructura metálica. Diseña, fabrica, suministra y monta naves completas con sistemas propios registrados y patentados, y ha llevado sus estructuras a los cinco continentes.',
-			'role'     => 'Construye el producto de la línea terciaria e industrial: naves logísticas y de producción, cubiertas para medianas, pabellones y estructuras fotovoltaicas. Plazos cortos y precio cerrado desde fábrica.',
-			'figures'  => array(
-				array( '2.783', 'proyectos ejecutados' ),
-				array( '53', 'países con estructuras CUALIMETAL' ),
-				array( '7', 'sistemas propios registrados' ),
-				array( '40 m', 'de luz libre máxima' ),
-			),
+			'intro'    => 'NAVEXX agrupa la construcción de naves industriales, logísticas y agroindustriales del ecosistema NEXXUS: estructura metálica fabricada en taller y montaje en obra, con ingeniería propia.',
+			'role'     => 'Construye el producto de la línea industrial: naves logísticas y de producción, cubiertas para medianas y pabellones. Plazos cortos y precio cerrado desde fábrica.',
+			'figures'  => array(),
 			'services' => array(
 				array( 'Ingeniería', 'Cálculo estructural, modelado 3D e ingeniería de fabricación y montaje.' ),
-				array( 'Fabricación propia', 'Estructura metálica y perfiles galvanizados conformados en frío.' ),
-				array( 'Montaje o supervisión', 'Montaje en obra o supervisión del montaje realizado por el cliente.' ),
-				array( 'Suministro en kit', 'Envío con documentación técnica y manual de montaje.' ),
-				array( 'Sistemas propios', 'ECORAPID®, MECARAPID®, NAVERAPID®, PLENAVE®, MARQUISOL®, RAPIDSOL® y nave a medida.' ),
+				array( 'Fabricación', 'Estructura metálica y perfiles galvanizados conformados en frío.' ),
+				array( 'Montaje', 'Montaje en obra con equipos especializados, o supervisión del montaje.' ),
+				array( 'Llave en mano', 'Coordinación de proyecto, licencias, obra y entrega con NEXXUS Advisor.' ),
 			),
 		),
 	);
@@ -236,7 +230,7 @@ function nexxus_agreements() {
 		array( 'Trading Habitat', 'Acuerdo marco de colaboración comercial', 'Activos, suelo y comercialización', 'Proyectos de construcción y clientes inversores' ),
 		array( 'DS Consultores', 'Acuerdo marco de colaboración y prescripción', 'Ayudas públicas y red municipal', 'Sistema industrializado y equipo técnico para sus proyectos' ),
 		array( 'REMAGIN', 'Acuerdo marco de prescripción y agencia', 'Sistema en altura e ingeniería', 'Proyectos y clientes prescritos' ),
-		array( 'CUALIMETAL', 'Acuerdo marco de prescripción y agencia', 'Sistemas industriales e ingeniería', 'Proyectos terciarios e industriales' ),
+		array( 'NAVEXX', 'Acuerdo marco de prescripción y agencia', 'Naves industriales e ingeniería', 'Proyectos terciarios e industriales' ),
 		array( 'DhHouse', 'Acuerdo marco de montaje preferente', 'Montaje y formación de equipos', 'Carga de trabajo estable' ),
 	);
 }
@@ -317,7 +311,7 @@ function nexxus_stats() {
 	return array(
 		array( 'n' => 5, 'pre' => '', 'suf' => '', 'text' => '5', 'label' => 'empresas especialistas bajo una sola dirección' ),
 		array( 'n' => 50000, 'pre' => '+', 'suf' => '', 'text' => '+50.000', 'label' => 'viviendas ejecutadas por REMAGIN en Reino Unido e Irlanda' ),
-		array( 'n' => 2783, 'pre' => '', 'suf' => '', 'text' => '2.783', 'label' => 'proyectos industriales ejecutados por CUALIMETAL' ),
+		array( 'n' => 15, 'pre' => '', 'suf' => ' plantas', 'text' => '15 plantas', 'label' => 'en altura con sistema steel frame (LGSF)' ),
 		array( 'n' => 50, 'pre' => '−', 'suf' => ' %', 'text' => '−50 %', 'label' => 'de plazo de ejecución, hasta' ),
 	);
 }
@@ -337,7 +331,7 @@ function nexxus_line_partners() {
 		'A' => array( 'trading-habitat' ),
 		'B' => array( 'remagin', 'dhhouse' ),
 		'C' => array( 'ds-consultores' ),
-		'D' => array( 'cualimetal' ),
+		'D' => array( 'navexx' ),
 	);
 }
 

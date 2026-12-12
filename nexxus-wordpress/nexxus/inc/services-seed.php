@@ -38,7 +38,7 @@ function nexxus_seed_services_data() {
 				array( 'h', 'Por qué un sistema industrializado' ),
 				array( 'p', 'La estructura se fabrica en taller mientras se prepara la parcela. Eso permite plazos de ejecución hasta un 50 % menores que la obra tradicional, un precio cerrado desde fábrica y un control de calidad que no depende del tiempo atmosférico. Para la empresa significa empezar a operar antes y con menos capital inmovilizado.' ),
 				array( 'h', 'El especialista que lo ejecuta' ),
-				array( 'p', 'La construcción la realiza <strong>CUALIMETAL</strong>, partner del ecosistema NEXXUS, con más de 2.783 proyectos industriales ejecutados y luces libres de hasta 40 metros. NEXXUS Advisor actúa como su único interlocutor durante todo el proceso.' ),
+				array( 'p', 'La construcción la realiza <strong>NAVEXX</strong>, especialista del ecosistema NEXXUS en naves de estructura metálica fabricada en taller. NEXXUS Advisor actúa como su único interlocutor durante todo el proceso.' ),
 				array( 'h', 'Para quién' ),
 				array(
 					'ul',

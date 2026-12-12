@@ -193,7 +193,7 @@ function nexxus_articles_seed_notice() {
 	}
 	?>
 	<div class="notice notice-info">
-		<p><strong>Análisis y actualidad.</strong> Hay <?php echo esc_html( count( $missing ) ); ?> artículos redactados para empezar (Plan Estatal de Vivienda, financiación de la construcción industrializada y el ecosistema REMAGIN · CUALIMETAL · DS Consultores). Se crean como borrador para que los revise antes de publicarlos.</p>
+		<p><strong>Análisis y actualidad.</strong> Hay <?php echo esc_html( count( $missing ) ); ?> artículos redactados para empezar (Plan Estatal de Vivienda, financiación de la construcción industrializada y el ecosistema REMAGIN · NAVEXX · DS Consultores). Se crean como borrador para que los revise antes de publicarlos.</p>
 		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 			<input type="hidden" name="action" value="nexxus_seed_articles">
 			<?php wp_nonce_field( 'nexxus_seed_articles', 'nexxus_seed_nonce' ); ?>
