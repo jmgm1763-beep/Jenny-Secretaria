@@ -29,6 +29,9 @@ function nexxus_form_recipient() {
  */
 function nexxus_form_redirect( $status, $form = 'contacto' ) {
 	$anchor = 'club' === $form ? 'club-deal' : 'contacto';
+	if ( 'contacto' === $form && ! empty( $_POST['formulario'] ) && 'valoracion' === $_POST['formulario'] ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing
+		$anchor = 'valoracion';
+	}
 	$back   = wp_get_referer();
 	if ( ! $back ) {
 		$back = home_url( '/' );
@@ -65,12 +68,18 @@ function nexxus_handle_contact() {
 	$consent = ! empty( $_POST['privacidad'] );
 	// phpcs:enable
 
-	if ( '' === $name || ! is_email( $email ) || '' === $message || ! $consent ) {
+	$is_val = ! empty( $_POST['formulario'] ) && 'valoracion' === $_POST['formulario']; // phpcs:ignore WordPress.Security.NonceVerification.Missing
+
+	if ( '' === $name || ! is_email( $email ) || ( '' === $message && ! $is_val ) || ! $consent ) {
 		nexxus_form_redirect( 'error' );
 	}
 
 	$types      = nexxus_project_types();
 	$type_label = isset( $types[ $type ] ) ? $types[ $type ] : 'Sin especificar';
+
+	if ( $is_val ) {
+		nexxus_handle_valuation( $name, $company, $email, $phone, $message, $key, $count );
+	}
 
 	$body  = "Nueva consulta desde la web de NEXXUS Advisor\n\n";
 	$body .= 'Nombre: ' . $name . "\n";
@@ -90,6 +99,95 @@ function nexxus_handle_contact() {
 	set_transient( $key, $count + 1, HOUR_IN_SECONDS );
 	nexxus_form_redirect( $sent ? 'ok' : 'fallo' );
 }
+/**
+ * Opciones del formulario «Valorar o vender mi activo».
+ */
+function nexxus_valuation_operations() {
+	return array(
+		'valorar'  => 'Conocer su valor',
+		'vender'   => 'Venderlo',
+		'alquilar' => 'Alquilarlo',
+	);
+}
+
+function nexxus_valuation_assets() {
+	return array(
+		'nave'     => 'Nave industrial o logística',
+		'local'    => 'Local comercial',
+		'oficinas' => 'Oficinas',
+		'edificio' => 'Edificio completo',
+		'hotel'    => 'Hotel o residencia',
+		'suelo'    => 'Suelo o solar',
+		'vivienda' => 'Vivienda o cartera de viviendas',
+		'otro'     => 'Otro',
+	);
+}
+
+function nexxus_valuation_status() {
+	return array(
+		''          => 'Seleccione',
+		'libre'     => 'Libre o vacío',
+		'alquilado' => 'Alquilado a terceros',
+		'uso'       => 'En uso propio',
+		'obra'      => 'En construcción o por desarrollar',
+	);
+}
+
+function nexxus_valuation_terms() {
+	return array(
+		''         => 'Seleccione',
+		'ya'       => 'Lo antes posible',
+		'6m'       => 'En los próximos 6 meses',
+		'12m'      => 'En el próximo año',
+		'explorar' => 'Solo quiero conocer el valor',
+	);
+}
+
+/**
+ * Envía la solicitud de valoración con todos sus datos.
+ */
+function nexxus_handle_valuation( $name, $company, $email, $phone, $message, $key, $count ) {
+	$pick = function ( $field, $options ) {
+		$v = isset( $_POST[ $field ] ) ? sanitize_key( wp_unslash( $_POST[ $field ] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing
+		return ( '' !== $v && isset( $options[ $v ] ) ) ? $options[ $v ] : '—';
+	};
+	$text = function ( $field ) {
+		$v = isset( $_POST[ $field ] ) ? sanitize_text_field( wp_unslash( $_POST[ $field ] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing
+		return '' !== $v ? $v : '—';
+	};
+	$municipio = $text( 'municipio' );
+	if ( '—' === $municipio || '' === $phone ) {
+		nexxus_form_redirect( 'error' );
+	}
+
+	$op    = $pick( 'operacion', nexxus_valuation_operations() );
+	$asset = $pick( 'activo', nexxus_valuation_assets() );
+
+	$body  = "Solicitud de valoración desde la web de NEXXUS Advisor\n\n";
+	$body .= 'Qué desea: ' . $op . "\n";
+	$body .= 'Tipo de activo: ' . $asset . "\n";
+	$body .= 'Municipio: ' . $municipio . "\n";
+	$body .= 'Superficie (m²): ' . $text( 'superficie' ) . "\n";
+	$body .= 'Situación: ' . $pick( 'situacion', nexxus_valuation_status() ) . "\n";
+	$body .= 'Renta anual actual (€): ' . $text( 'renta' ) . "\n";
+	$body .= 'Plazo: ' . $pick( 'plazo', nexxus_valuation_terms() ) . "\n\n";
+	$body .= 'Nombre: ' . $name . "\n";
+	$body .= 'Empresa: ' . ( $company ? $company : '—' ) . "\n";
+	$body .= 'Correo: ' . $email . "\n";
+	$body .= 'Teléfono: ' . $phone . "\n\n";
+	$body .= "Comentarios:\n" . ( $message ? $message : '—' ) . "\n";
+
+	$headers = array(
+		'Content-Type: text/plain; charset=UTF-8',
+		'Reply-To: ' . $name . ' <' . $email . '>',
+	);
+	$subject = 'NEXXUS Advisor · Valoración: ' . $asset . ' en ' . $municipio . ' (' . $name . ')';
+	$sent    = wp_mail( nexxus_form_recipient(), $subject, $body, $headers );
+
+	set_transient( $key, $count + 1, HOUR_IN_SECONDS );
+	nexxus_form_redirect( $sent ? 'ok' : 'fallo' );
+}
+
 add_action( 'admin_post_nopriv_nexxus_contact', 'nexxus_handle_contact' );
 add_action( 'admin_post_nexxus_contact', 'nexxus_handle_contact' );
 

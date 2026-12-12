@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'NEXXUS_VERSION', '1.16.0' );
+define( 'NEXXUS_VERSION', '1.17.0' );
 
 require get_template_directory() . '/inc/content.php';
 require get_template_directory() . '/inc/illustrations.php';
@@ -817,7 +817,17 @@ function nexxus_request_pages() {
 		'vender-alquilar-activo'     => array( 'Vender o alquilar mi activo', 'Comercialización discreta, sin publicar en portales.' ),
 	);
 	$out = array();
+	if ( function_exists( 'nexxus_template_page' ) && nexxus_template_page( 'template-valoracion.php' ) ) {
+		$out[] = array(
+			'url'   => nexxus_valuation_url(),
+			'title' => 'Valorar o vender mi activo',
+			'text'  => 'Valoración orientativa gratuita y confidencial.',
+		);
+	}
 	foreach ( $list as $slug => $d ) {
+		if ( 'vender-alquilar-activo' === $slug && $out ) {
+			continue; // La página de valoración ya cubre la venta y el alquiler.
+		}
 		$page = get_page_by_path( $slug );
 		if ( $page && 'publish' === $page->post_status ) {
 			$out[] = array(

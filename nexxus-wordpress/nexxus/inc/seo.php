@@ -286,6 +286,9 @@ function nexxus_llms_body() {
 	$out .= '- [Inicio](' . $home . "): presentación, modelo, líneas de negocio, ecosistema y contacto\n";
 	$out .= '- [Ecosistema](' . nexxus_ecosystem_url() . "): los cinco partners especialistas y lo que aporta cada uno\n";
 	$out .= '- [Preguntas frecuentes](' . nexxus_faq_url() . "): respuestas sobre el modelo, la construcción industrializada y el Club Deal\n";
+	if ( nexxus_template_page( 'template-valoracion.php' ) ) {
+		$out .= '- [Valorar o vender mi activo](' . nexxus_valuation_url() . "): valoración orientativa gratuita y venta o alquiler discretos de naves, locales, oficinas, edificios y suelo\n";
+	}
 	$out .= '- [Club Deal](' . nexxus_opportunities_url() . "): oportunidades de coinversión inmobiliaria (acceso privado, no es oferta pública)\n";
 	if ( function_exists( 'nexxus_get_assets' ) && nexxus_get_assets( 1 ) ) {
 		$out .= '- [Properties](' . nexxus_properties_url() . "): activos en comercialización\n";

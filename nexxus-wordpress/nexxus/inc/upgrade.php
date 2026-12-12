@@ -226,3 +226,41 @@ function nexxus_blocked_images_notice() {
 	echo '<div class="notice notice-warning"><p><strong>NEXXUS · Marca de terceros.</strong> Hay ' . esc_html( $n ) . ' imágenes con «cualimetal» en el nombre. El tema ya no las muestra en la web, pero conviene sustituirlas o borrarlas de la biblioteca. <a href="' . esc_url( $url ) . '">Ver imágenes</a></p></div>';
 }
 add_action( 'admin_notices', 'nexxus_blocked_images_notice' );
+
+/**
+ * Dirección de la página «Valorar o vender mi activo».
+ */
+function nexxus_valuation_url() {
+	$p = nexxus_template_page( 'template-valoracion.php' );
+	return $p ? get_permalink( $p ) : nexxus_anchor( 'contacto' );
+}
+
+/**
+ * Actualización 1.17: crea la página de captación de propietarios.
+ */
+function nexxus_upgrade_117() {
+	if ( get_option( 'nexxus_upgrade_117' ) ) {
+		return;
+	}
+	update_option( 'nexxus_upgrade_117', 1 );
+	$existing = get_page_by_path( 'valorar-mi-activo' );
+	if ( $existing ) {
+		if ( ! get_post_meta( $existing->ID, '_wp_page_template', true ) || 'default' === get_post_meta( $existing->ID, '_wp_page_template', true ) ) {
+			update_post_meta( $existing->ID, '_wp_page_template', 'template-valoracion.php' );
+		}
+		return;
+	}
+	$id = wp_insert_post(
+		array(
+			'post_type'    => 'page',
+			'post_status'  => 'publish',
+			'post_name'    => 'valorar-mi-activo',
+			'post_title'   => 'Valorar o vender mi activo',
+			'post_excerpt' => 'Valoración orientativa gratuita y confidencial de naves, locales, oficinas, edificios y suelo, con venta o alquiler discretos.',
+		)
+	);
+	if ( $id && ! is_wp_error( $id ) ) {
+		update_post_meta( $id, '_wp_page_template', 'template-valoracion.php' );
+	}
+}
+add_action( 'init', 'nexxus_upgrade_117', 31 );

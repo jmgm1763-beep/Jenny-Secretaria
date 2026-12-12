@@ -174,3 +174,18 @@ Josep M. González · Consultor Inmobiliario · +34 696 94 55 85
 3. Revise las páginas *Ecosistema* y *Preguntas frecuentes* (menú **Páginas**).
 4. En **Medios**, busque «cualimetal» y sustituya o borre esas imágenes. El escritorio muestra un aviso mientras queden.
 5. Antes de usar NAVEXX de forma definitiva, compruebe la disponibilidad de la marca en la OEPM y del dominio.
+
+## Versión 1.17: captación de propietarios («Valorar mi activo»)
+
+- **Página nueva:** *Valorar o vender mi activo* (`/valorar-mi-activo/`). El tema la crea automáticamente al actualizar. Incluye:
+  - tres pasos explicados;
+  - un formulario con el tipo de activo, el municipio, la superficie, la situación, la renta y el plazo.
+- **El correo que llega** lleva como asunto «Valoración: tipo de activo en municipio (nombre)», con todos los datos ordenados. Teléfono y municipio son obligatorios para poder devolver la llamada.
+- **Dónde aparece el botón:**
+  - en la portada, junto a «Hablemos de su proyecto»;
+  - en un bloque nuevo bajo las cuatro líneas: «¿Tiene un activo?» y «¿Busca un activo?»;
+  - en la página del servicio de consultoría, junto a «Busco un activo»;
+  - en las solicitudes directas del contacto;
+  - como enlace «Vender mi activo» del catálogo Properties, si no existe otra página para ello.
+- **Medición:** el clic se registra como evento `valoracion` si tiene la medición activada.
+- **Aviso legal:** el formulario indica que la valoración es orientativa y que no sustituye a una tasación oficial. Conviene que su asesor revise ese texto.

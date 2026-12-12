@@ -3,7 +3,7 @@ Theme Name: NEXXUS
 Theme URI: https://github.com/jmgm1763-beep/jenny-secretaria
 Author: Josep M. González · Consultor Inmobiliario
 Description: Web corporativa de NEXXUS · Real Estate y construcción industrializada. Página única construida a partir del Dossier Corporativo (Ed. 01) y del Manual de Identidad v1.0: azul noche, acentos en azul tecnológico, tipografía Montserrat y esquemas técnicos vectoriales. Incluye formulario de contacto propio, sin plugins ni llamadas a servicios externos.
-Version: 1.16.0
+Version: 1.17.0
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
@@ -1917,4 +1917,49 @@ h2.display { font-size: clamp(2rem, 4vw, 3.25rem); }
 	.hx-eco__foot { flex-direction: column; align-items: flex-start; }
 	.site-footer__in { grid-template-columns: 1fr; }
 	.cta-band__in .btn { flex: 1 1 100%; }
+}
+
+/* =========================================================================
+   v1.17 · Captación: valorar o vender mi activo
+   ========================================================================= */
+
+.hx-hero .btn--ghost { border-color: rgba(255, 255, 255, .6); color: var(--white); }
+.hx-hero .btn--ghost:hover { border-color: var(--cyan); background: rgba(0, 174, 239, .12); }
+
+.hx-capture { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 28px; margin-top: 28px; }
+.hx-capture__item {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	padding: clamp(28px, 3.5vw, 40px);
+	background: var(--white);
+	border: 1px solid var(--rule);
+	border-top: 3px solid var(--silver);
+	color: var(--navy);
+	text-decoration: none;
+	transition: border-color .2s, box-shadow .2s;
+}
+.hx-capture__item:hover,
+.hx-capture__item:focus-visible { border-top-color: var(--cyan); box-shadow: 0 12px 32px rgba(6, 29, 56, .08); }
+.hx-capture__item--main { background: var(--navy); border-color: var(--navy); border-top-color: var(--cyan); color: var(--white); }
+.hx-capture__tag { color: var(--ink-soft); font-size: .7rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+.hx-capture__item--main .hx-capture__tag { color: var(--cyan); }
+.hx-capture__title { font-size: clamp(1.35rem, 2.2vw, 1.75rem); font-weight: 300; line-height: 1.2; letter-spacing: -.02em; }
+.hx-capture__title b { font-weight: 800; }
+.hx-capture__text { max-width: 48ch; color: var(--ink-soft); font-size: .95rem; line-height: 1.55; }
+.hx-capture__item--main .hx-capture__text { color: var(--silver); }
+.hx-capture .hx-link { align-self: flex-start; margin-top: auto; }
+.hx-capture__item--main .hx-link { color: var(--white); }
+
+.val-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 0; }
+.val-points { display: grid; gap: 10px; margin: 24px 0 0; padding: 0; list-style: none; }
+.val-points li { position: relative; padding-left: 28px; color: var(--navy); font-weight: 500; }
+.val-points li::before { content: ""; position: absolute; left: 0; top: .6em; width: 14px; height: 2px; background: var(--cyan); }
+.val-choice { display: flex; flex-wrap: wrap; gap: 10px; }
+.val-choice .check { padding: 10px 16px; border: 1px solid var(--rule); background: var(--white); color: var(--navy) !important; }
+.val-choice .check:has(input:checked) { border-color: var(--cyan); box-shadow: inset 0 0 0 1px var(--cyan); }
+.val-choice input { accent-color: var(--cyan); }
+
+@media (max-width: 960px) {
+	.hx-capture, .val-steps { grid-template-columns: 1fr; }
 }

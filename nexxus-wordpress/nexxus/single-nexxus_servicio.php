@@ -12,7 +12,7 @@ while ( have_posts() ) :
 	$nexxus_id     = get_the_ID();
 	$nexxus_phone  = nexxus_opt( 'contact_phone' );
 	$nexxus_letter = strtolower( (string) get_post_meta( $nexxus_id, '_nexxus_line', true ) );
-	$nexxus_req    = nexxus_service_request( $nexxus_letter );
+	$nexxus_req    = nexxus_service_requests( $nexxus_letter );
 	?>
 
 	<article <?php post_class( 'pficha article service' ); ?>>
@@ -46,9 +46,9 @@ while ( have_posts() ) :
 				<div class="article__cta">
 					<p class="article__cta-t">¿Hablamos de su proyecto?</p>
 					<p>Le preparamos una primera propuesta sin compromiso.</p>
-					<?php if ( $nexxus_req ) : ?>
-						<a class="btn" href="<?php echo esc_url( $nexxus_req['url'] ); ?>"><?php echo esc_html( $nexxus_req['label'] ); ?></a>
-					<?php endif; ?>
+					<?php foreach ( $nexxus_req as $nexxus_i => $nexxus_rq ) : ?>
+						<a class="btn<?php echo $nexxus_i ? ' btn--line' : ''; ?>" href="<?php echo esc_url( $nexxus_rq['url'] ); ?>"<?php echo false !== strpos( $nexxus_rq['url'], 'valorar' ) ? ' data-nx-ev="valoracion"' : ''; ?>><?php echo esc_html( $nexxus_rq['label'] ); ?></a>
+					<?php endforeach; ?>
 					<a class="btn<?php echo $nexxus_req ? ' btn--line' : ''; ?>" href="<?php echo esc_url( nexxus_tel_href( $nexxus_phone ) ); ?>" data-nx-ev="llamada">Llamar ahora</a>
 					<a class="btn btn--line" href="<?php echo esc_url( nexxus_whatsapp_url() ); ?>" target="_blank" rel="noopener" data-nx-ev="whatsapp">Escribir por WhatsApp</a>
 					<a class="article__cta-link" href="<?php echo esc_url( nexxus_anchor( 'contacto' ) ); ?>">O envíenos una consulta</a>

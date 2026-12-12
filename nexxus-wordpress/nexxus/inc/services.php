@@ -129,6 +129,30 @@ function nexxus_service_request( $letter ) {
 }
 
 /**
+ * Botones de solicitud de cada línea. La consultoría ofrece dos caminos: vender/valorar y buscar.
+ */
+function nexxus_service_requests( $letter ) {
+	$out = array();
+	if ( 'a' === strtolower( (string) $letter ) && function_exists( 'nexxus_template_page' ) && nexxus_template_page( 'template-valoracion.php' ) ) {
+		$out[] = array(
+			'url'   => nexxus_valuation_url(),
+			'label' => 'Valorar mi activo',
+		);
+	}
+	$one = nexxus_service_request( $letter );
+	if ( ! $one && 'a' === strtolower( (string) $letter ) ) {
+		$one = array(
+			'url'   => ( function_exists( 'nexxus_get_assets' ) && nexxus_get_assets( 1 ) ) ? nexxus_properties_url() : nexxus_anchor( 'contacto' ),
+			'label' => 'Busco un activo',
+		);
+	}
+	if ( $one ) {
+		$out[] = $one;
+	}
+	return $out;
+}
+
+/**
  * Preguntas y respuestas de un contenido (bloques «Detalles»).
  */
 function nexxus_content_faqs( $content ) {

@@ -412,7 +412,10 @@ function nexxus_sell_url() {
 		return $custom;
 	}
 	$page = get_page_by_path( 'vender-alquilar-activo' );
-	return ( $page && 'publish' === $page->post_status ) ? get_permalink( $page ) : '';
+	if ( $page && 'publish' === $page->post_status ) {
+		return get_permalink( $page );
+	}
+	return ( function_exists( 'nexxus_template_page' ) && nexxus_template_page( 'template-valoracion.php' ) ) ? nexxus_valuation_url() : '';
 }
 
 /**

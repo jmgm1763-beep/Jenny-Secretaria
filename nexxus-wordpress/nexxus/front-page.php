@@ -30,6 +30,9 @@ $nexxus_video  = nexxus_hero_video();
 		<p class="hx-hero__title display"><?php echo nexxus_display_title( nexxus_opt( 'hero_title' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></p>
 		<div class="hx-hero__actions">
 			<a class="btn" href="#contacto">Hablemos de su proyecto</a>
+			<?php if ( nexxus_template_page( 'template-valoracion.php' ) ) : ?>
+				<a class="btn btn--ghost" href="<?php echo esc_url( nexxus_valuation_url() ); ?>" data-nx-ev="valoracion">Valorar mi activo</a>
+			<?php endif; ?>
 			<a class="hx-hero__tel" href="<?php echo esc_url( nexxus_tel_href( $nexxus_phone ) ); ?>" data-nx-ev="llamada"><small>O llámenos</small><?php echo esc_html( $nexxus_phone ); ?></a>
 		</div>
 	</div>
@@ -103,6 +106,34 @@ $nexxus_video  = nexxus_hero_video();
 				</a>
 			<?php endforeach; ?>
 		</div>
+		<?php
+		$nexxus_val_on = (bool) nexxus_template_page( 'template-valoracion.php' );
+		$nexxus_buy    = get_page_by_path( 'busco-activo' );
+		$nexxus_cat_on = (bool) get_posts( array( 'post_type' => 'nexxus_activo', 'post_status' => 'publish', 'numberposts' => 1, 'fields' => 'ids' ) );
+		if ( $nexxus_cat_on ) {
+			$nexxus_buy_url = nexxus_properties_url();
+		} elseif ( $nexxus_buy && 'publish' === $nexxus_buy->post_status ) {
+			$nexxus_buy_url = get_permalink( $nexxus_buy );
+		} else {
+			$nexxus_buy_url = '#contacto';
+		}
+		?>
+		<?php if ( $nexxus_val_on ) : ?>
+			<div class="hx-capture reveal" aria-label="Compra y venta de activos">
+				<a class="hx-capture__item hx-capture__item--main" href="<?php echo esc_url( nexxus_valuation_url() ); ?>" data-nx-ev="valoracion">
+					<span class="hx-capture__tag">Propietarios</span>
+					<span class="hx-capture__title">¿Tiene un activo? <b>Le decimos cuánto vale.</b></span>
+					<span class="hx-capture__text">Valoración orientativa gratuita y confidencial de naves, locales, oficinas, edificios y suelo. Venta o alquiler sin publicarlo en portales.</span>
+					<span class="hx-link">Valorar mi activo</span>
+				</a>
+				<a class="hx-capture__item" href="<?php echo esc_url( $nexxus_buy_url ); ?>"<?php echo '#contacto' === $nexxus_buy_url ? ' data-tipo="terciario"' : ''; ?>>
+					<span class="hx-capture__tag">Inversores y empresas</span>
+					<span class="hx-capture__title">¿Busca un activo? <b>Se lo encontramos.</b></span>
+					<span class="hx-capture__text">Suelo, naves y edificios para invertir o para su actividad, también fuera de mercado.</span>
+					<span class="hx-link"><?php echo $nexxus_cat_on ? 'Ver activos disponibles' : 'Busco un activo'; ?></span>
+				</a>
+			</div>
+		<?php endif; ?>
 	</div>
 </section>
 
