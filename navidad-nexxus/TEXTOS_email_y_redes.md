@@ -1,4 +1,6 @@
-# Felicitación de Navidad 2026 — NEXXUS Industrialized Efficiency Group
+# Felicitación de Navidad 2026 — NEXXUS Advisor
+
+Diseño adaptado al *Manual de Identidad NEXXUS v1* (Drive › NEXXUS_Paquete_Identidad_v1): azul NEXXUS #061D38, azul profundo #031329, azul tecnológico #00AEEF como acento, plata #C0C6D4, tipografía Montserrat, acabado plano, logotipo horizontal en negativo e isotipo X como estrella del árbol.
 
 ## Archivos
 | Archivo | Uso |
@@ -29,10 +31,9 @@ Le deseamos una Feliz Navidad y un próspero Año Nuevo, en compañía de los su
 
 Un cordial saludo,
 
-**Josep M Gonzalez**
-Consultor Inmobiliario
-+34 696 94 55 85
-NEXXUS · Industrialized Efficiency Group
+**Josep M. González**
+Consultor Inmobiliario · NEXXUS Advisor
++34 696 94 55 85 · nexxusadvisor.com
 
 ---
 
@@ -42,7 +43,7 @@ NEXXUS · Industrialized Efficiency Group
 Cerramos 2026 agradeciendo a clientes, colaboradores e inversores la confianza depositada en NEXXUS. Este año hemos seguido construyendo de otra manera: industrializada, eficiente y sostenible.
 Que 2027 llegue con estructuras sólidas, proyectos eficientes y nuevos retos compartidos.
 ¡Felices Fiestas!
-Josep M Gonzalez · Consultor Inmobiliario · +34 696 94 55 85
+Josep M. González · Consultor Inmobiliario · NEXXUS Advisor · +34 696 94 55 85 · nexxusadvisor.com
 #FelicesFiestas #SteelFrame #ConstrucciónIndustrializada #Rehabilitación #Inmobiliario #NEXXUS
 
 **Instagram / Facebook**
@@ -50,4 +51,4 @@ Felices Fiestas ✨ Gracias por construir este año con nosotros. Os deseamos un
 #FelizNavidad #SteelFrame #ConstrucciónEficiente #Inmobiliario #NEXXUS
 
 **WhatsApp (mensaje corto)**
-Feliz Navidad y próspero 2027. Gracias por tu confianza este año. Un abrazo, Josep M Gonzalez — NEXXUS
+Feliz Navidad y próspero 2027. Gracias por tu confianza este año. Un abrazo, Josep M. González — NEXXUS Advisor
