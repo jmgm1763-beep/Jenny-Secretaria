@@ -14,6 +14,35 @@ Las imágenes se generan a doble resolución para que se vean nítidas en pantal
 
 ---
 
+## ✉️ EMAIL ÚNICO PARA TODOS (versión definitiva)
+
+Un solo envío para todos los contactos, sin personalizar. Plantilla HTML: `email_unico.html` (la imagen va incrustada en el cuerpo).
+Se recomienda poner a los destinatarios en **CCO** para proteger sus direcciones.
+
+**Asunto:** Happy Holidays · Felices Fiestas · Bones Festes | NEXXUS
+
+> *(Imagen 1200x630 "Happy Holidays" al inicio)*
+
+Estimados clientes, colaboradores y amigos:
+
+Al cerrar 2026 queremos darles las gracias por su confianza y por formar parte de un año de crecimiento para NEXXUS. Seguimos apostando por una forma de construir más rápida, eficiente y sostenible, con el sistema Steel Frame y la rehabilitación industrializada de edificios.
+
+Les deseamos una Feliz Navidad y un próspero 2027, en compañía de los suyos.
+
+**BON NADAL** — Gràcies per la vostra confiança durant aquest any. Us desitgem un Bon Nadal i un pròsper 2027.
+
+**MERRY CHRISTMAS** — Thank you for your trust throughout this year. We wish you a Merry Christmas and a prosperous 2027.
+
+Un cordial saludo,
+
+**Josep M. González**
+Consultor Inmobiliario · NEXXUS Advisor
++34 696 94 55 85 · nexxusadvisor.com
+
+*Las versiones personalizadas por idioma que siguen quedan como alternativa.*
+
+---
+
 ## Email
 
 **Asunto:** Felices Fiestas de parte de NEXXUS
