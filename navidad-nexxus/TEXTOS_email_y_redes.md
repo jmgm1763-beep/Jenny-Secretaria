@@ -57,7 +57,7 @@ Feliz Navidad y próspero 2027. Gracias por tu confianza este año. Un abrazo, J
 
 ## Versiones en catalán e inglés
 
-La imagen incluye el saludo en tres idiomas: **Feliz Navidad · Bon Nadal · Merry Christmas**.
+Versión única para todos los contactos: titular en inglés **"Happy Holidays"**, mensaje en castellano y saludo en tres idiomas: **Feliz Navidad · Bon Nadal · Merry Christmas**.
 
 **Email en catalán**
 Asunto: Bones Festes de part de NEXXUS
