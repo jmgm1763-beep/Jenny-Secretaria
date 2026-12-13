@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'NEXXUS_VERSION', '1.17.0' );
+define( 'NEXXUS_VERSION', '1.18.0' );
 
 require get_template_directory() . '/inc/content.php';
 require get_template_directory() . '/inc/illustrations.php';
@@ -26,6 +26,7 @@ require get_template_directory() . '/inc/articles-seed.php';
 require get_template_directory() . '/inc/services.php';
 require get_template_directory() . '/inc/services-seed.php';
 require get_template_directory() . '/inc/upgrade.php';
+require get_template_directory() . '/inc/guard.php';
 require get_template_directory() . '/inc/seo.php';
 require get_template_directory() . '/inc/reviews.php';
 require get_template_directory() . '/inc/quick-contact.php';
@@ -492,6 +493,7 @@ function nexxus_customize( $wp_customize ) {
 		'same_as'       => array( '', 'sanitize_textarea_field', 'textarea', 'Perfiles externos de la empresa', 'Una dirección por línea: LinkedIn, Perfil de Empresa de Google, etc. Ayuda a buscadores e IA a identificar la marca.' ),
 		'author_same_as' => array( '', 'sanitize_textarea_field', 'textarea', 'Perfiles personales del autor', 'Una dirección por línea: su perfil de LinkedIn y otros perfiles profesionales. Refuerza la autoría ante Google y la IA.' ),
 		'author_bio'    => array( '', 'sanitize_textarea_field', 'textarea', 'Sobre el autor (artículos)', 'Texto breve que aparece al pie de cada artículo. Vacío: texto por defecto.' ),
+		'verify_gate'   => array( true, 'wp_validate_boolean', 'checkbox', 'Confirmar el correo antes de entregar dossiers y oportunidades', 'El interesado recibe un correo con un botón; la solicitud le llega cuando lo pulsa. Desactívelo solo si los correos de confirmación no llegan.' ),
 		'og_fallback'   => array( true, 'wp_validate_boolean', 'checkbox', 'Imagen corporativa al compartir en redes', 'Añade la imagen de NEXXUS (o la imagen principal de cada ficha) cuando se comparte un enlace.' ),
 	);
 	foreach ( $nexxus_vis as $key => $f ) {

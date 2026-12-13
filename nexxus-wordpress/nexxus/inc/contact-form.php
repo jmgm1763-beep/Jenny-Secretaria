@@ -57,6 +57,10 @@ function nexxus_handle_contact() {
 	if ( $count >= 5 ) {
 		nexxus_form_redirect( 'limite' );
 	}
+	$guard = nexxus_guard_check();
+	if ( $guard ) {
+		nexxus_form_redirect( $guard );
+	}
 
 	// phpcs:disable WordPress.Security.NonceVerification.Missing -- formulario público sin sesión; protegido con trampa y límite de envíos.
 	$name    = isset( $_POST['nombre'] ) ? sanitize_text_field( wp_unslash( $_POST['nombre'] ) ) : '';
@@ -94,7 +98,11 @@ function nexxus_handle_contact() {
 		'Reply-To: ' . $name . ' <' . $email . '>',
 	);
 
-	$sent = wp_mail( nexxus_form_recipient(), 'NEXXUS Advisor · Consulta web de ' . $name, $body, $headers );
+	$subject = 'NEXXUS Advisor · Consulta web de ' . $name;
+	$sent    = wp_mail( nexxus_form_recipient(), $subject, $body, $headers );
+	if ( $sent ) {
+		nexxus_verify_ack( array( 'email' => $email, 'name' => $name, 'recipient' => nexxus_form_recipient(), 'subject' => $subject ) );
+	}
 
 	set_transient( $key, $count + 1, HOUR_IN_SECONDS );
 	nexxus_form_redirect( $sent ? 'ok' : 'fallo' );
@@ -183,6 +191,9 @@ function nexxus_handle_valuation( $name, $company, $email, $phone, $message, $ke
 	);
 	$subject = 'NEXXUS Advisor · Valoración: ' . $asset . ' en ' . $municipio . ' (' . $name . ')';
 	$sent    = wp_mail( nexxus_form_recipient(), $subject, $body, $headers );
+	if ( $sent ) {
+		nexxus_verify_ack( array( 'email' => $email, 'name' => $name, 'recipient' => nexxus_form_recipient(), 'subject' => $subject ) );
+	}
 
 	set_transient( $key, $count + 1, HOUR_IN_SECONDS );
 	nexxus_form_redirect( $sent ? 'ok' : 'fallo' );
@@ -205,6 +216,7 @@ function nexxus_form_notice( $form = 'contacto' ) {
 		'limite' => array( 'ko', 'Ha alcanzado el máximo de envíos por hora. Puede escribirnos o llamarnos directamente.' ),
 		'fallo'  => array( 'ko', 'No hemos podido enviar su solicitud. Por favor, escríbanos o llámenos directamente.' ),
 	);
+	$messages += nexxus_guard_messages();
 	if ( ! isset( $messages[ $status ] ) ) {
 		return;
 	}
@@ -261,6 +273,10 @@ function nexxus_handle_club() {
 	if ( $count >= 5 ) {
 		nexxus_form_redirect( 'limite', 'club' );
 	}
+	$guard = nexxus_guard_check();
+	if ( $guard ) {
+		nexxus_form_redirect( $guard, 'club' );
+	}
 
 	// phpcs:disable WordPress.Security.NonceVerification.Missing -- formulario público sin sesión; protegido con trampa y límite de envíos.
 	$name     = isset( $_POST['nombre'] ) ? sanitize_text_field( wp_unslash( $_POST['nombre'] ) ) : '';
@@ -300,7 +316,11 @@ function nexxus_handle_club() {
 		'Reply-To: ' . $name . ' <' . $email . '>',
 	);
 
-	$sent = wp_mail( nexxus_club_recipient(), 'NEXXUS Advisor · Club Deal · Solicitud de ' . $name, $body, $headers );
+	$subject = 'NEXXUS Advisor · Club Deal · Solicitud de ' . $name;
+	$sent    = wp_mail( nexxus_club_recipient(), $subject, $body, $headers );
+	if ( $sent ) {
+		nexxus_verify_ack( array( 'email' => $email, 'name' => $name, 'recipient' => nexxus_club_recipient(), 'subject' => $subject ) );
+	}
 
 	set_transient( $key, $count + 1, HOUR_IN_SECONDS );
 	nexxus_form_redirect( $sent ? 'ok' : 'fallo', 'club' );

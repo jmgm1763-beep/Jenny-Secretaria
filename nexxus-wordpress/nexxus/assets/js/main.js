@@ -394,3 +394,24 @@
 		} catch (err) { /* sin medición */ }
 	});
 })();
+
+/* v1.18 · Filtro invisible contra robots: el envío solo es válido desde un navegador, tras una interacción y pasados 3 s. */
+(function () {
+	var start = Date.now();
+	var touched = false;
+	['pointerdown', 'keydown', 'focusin', 'touchstart'].forEach(function (ev) {
+		document.addEventListener(ev, function () { touched = true; }, { passive: true, capture: true });
+	});
+	document.addEventListener('submit', function (e) {
+		var form = e.target;
+		if (!form || !form.querySelector || !form.querySelector('input[name="action"]')) { return; }
+		var g = form.querySelector('input[name="nx_g"]');
+		if (!g) {
+			g = document.createElement('input');
+			g.type = 'hidden';
+			g.name = 'nx_g';
+			form.appendChild(g);
+		}
+		g.value = 'v1.' + (Date.now() - start) + '.' + (touched ? 1 : 0);
+	}, true);
+})();

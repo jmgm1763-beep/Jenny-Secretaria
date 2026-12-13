@@ -364,6 +364,10 @@ function nexxus_handle_op_request() {
 	if ( $count >= 5 ) {
 		nexxus_op_redirect( 'limite', $post_id );
 	}
+	$guard = nexxus_guard_check();
+	if ( $guard ) {
+		nexxus_op_redirect( $guard, $post_id );
+	}
 
 	$name      = isset( $_POST['nombre'] ) ? sanitize_text_field( wp_unslash( $_POST['nombre'] ) ) : '';
 	$company   = isset( $_POST['empresa'] ) ? sanitize_text_field( wp_unslash( $_POST['empresa'] ) ) : '';
@@ -423,10 +427,22 @@ function nexxus_handle_op_request() {
 		'Content-Type: text/plain; charset=UTF-8',
 		'Reply-To: ' . $name . ' <' . $email . '>',
 	);
-	$sent = wp_mail( nexxus_club_recipient(), 'Club Deal · Solicitud de información ' . $ref . ' · ' . $name, $body, $headers );
+	$status = nexxus_verify_gate(
+		array(
+			'email'     => $email,
+			'name'      => $name,
+			'label'     => 'la información de la oportunidad ' . $ref,
+			'recipient' => nexxus_club_recipient(),
+			'subject'   => 'Club Deal · Solicitud de información ' . $ref . ' · ' . $name,
+			'body'      => $body,
+			'headers'   => $headers,
+			'back'      => get_permalink( $op ),
+			'log_id'    => ( $log_id && ! is_wp_error( $log_id ) ) ? $log_id : 0,
+		)
+	);
 
 	set_transient( $key, $count + 1, HOUR_IN_SECONDS );
-	nexxus_op_redirect( $sent ? 'ok' : 'fallo', $post_id );
+	nexxus_op_redirect( $status, $post_id );
 }
 add_action( 'admin_post_nopriv_nexxus_op_request', 'nexxus_handle_op_request' );
 add_action( 'admin_post_nexxus_op_request', 'nexxus_handle_op_request' );

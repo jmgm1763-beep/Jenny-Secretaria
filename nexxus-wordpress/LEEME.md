@@ -189,3 +189,30 @@ Josep M. González · Consultor Inmobiliario · +34 696 94 55 85
   - como enlace «Vender mi activo» del catálogo Properties, si no existe otra página para ello.
 - **Medición:** el clic se registra como evento `valoracion` si tiene la medición activada.
 - **Aviso legal:** el formulario indica que la valoración es orientativa y que no sustituye a una tasación oficial. Conviene que su asesor revise ese texto.
+
+## Versión 1.18: protección contra robots y verificación del correo
+
+**Nivel 1 · Filtro invisible en todos los formularios** (contacto, valoración, Club Deal, dossier y oportunidades)
+
+- **Navegador real:** el envío solo se acepta si se hace desde un navegador, después de que la persona haya tocado la página y al menos 3 segundos después de abrirla. Los robots que envían formularios directamente se rechazan.
+- **Correos falsos:** se rechazan los correos temporales (yopmail, mailinator, 10minutemail…) y los dominios que no pueden recibir correo.
+- **Salvaguarda:** si el servidor no pudiera consultar los dominios, esa comprobación se omite y no se bloquea a nadie.
+- **Sin coste para el visitante:** no usa servicios externos ni cookies, y no exige cambiar la política de privacidad.
+
+**Nivel 2 · Verificación del correo con un clic**
+
+- **Dossier de Properties e información de oportunidades:**
+  - el interesado recibe el correo «Confirme su correo» con un enlace;
+  - al abrirlo, pulsa **Confirmar mi correo**;
+  - en ese momento le llega a usted la solicitud, con el asunto marcado con ✔ y la fecha y hora de la verificación;
+  - el registro de *Solicitudes de dossier* queda marcado con ✔;
+  - si no confirma en 48 horas, la solicitud no se tramita.
+- **Contacto, valoración y Club Deal:**
+  - la consulta le llega al momento, como antes;
+  - el interesado recibe un acuse con un enlace de confirmación;
+  - si lo pulsa, usted recibe el aviso «✔ Correo verificado».
+- **Antivirus de correo:** la confirmación exige pulsar un botón en la web. Así, los antivirus que abren los enlaces de los correos no pueden confirmar por error.
+- **Si falla el envío:** si el correo de confirmación no puede enviarse, la solicitud le llega igualmente, marcada como «⚠ Correo SIN verificar».
+- **Desactivar:** en **Apariencia → Personalizar → NEXXUS · Contacto rápido, reseñas y SEO** puede desactivar la confirmación obligatoria.
+
+**Recomendado:** los correos salen desde su WordPress. Si llegan a spam o no llegan, configure el envío autenticado (SMTP) con su cuenta de correo profesional, por ejemplo con el plugin *WP Mail SMTP*. Después, haga una prueba solicitando un dossier con su propio correo.

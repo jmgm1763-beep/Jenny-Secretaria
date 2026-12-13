@@ -483,6 +483,10 @@ function nexxus_handle_dossier() {
 	if ( $count >= 5 ) {
 		nexxus_dossier_redirect( 'limite', $post_id );
 	}
+	$guard = nexxus_guard_check();
+	if ( $guard ) {
+		nexxus_dossier_redirect( $guard, $post_id );
+	}
 
 	$name      = isset( $_POST['nombre'] ) ? sanitize_text_field( wp_unslash( $_POST['nombre'] ) ) : '';
 	$company   = isset( $_POST['empresa'] ) ? sanitize_text_field( wp_unslash( $_POST['empresa'] ) ) : '';
@@ -541,10 +545,22 @@ function nexxus_handle_dossier() {
 		'Content-Type: text/plain; charset=UTF-8',
 		'Reply-To: ' . $name . ' <' . $email . '>',
 	);
-	$sent = wp_mail( nexxus_dossier_recipient(), 'NEXXUS Properties · Solicitud de dossier ' . $ref . ' · ' . $name, $body, $headers );
+	$status = nexxus_verify_gate(
+		array(
+			'email'     => $email,
+			'name'      => $name,
+			'label'     => 'el dossier ' . $ref,
+			'recipient' => nexxus_dossier_recipient(),
+			'subject'   => 'NEXXUS Properties · Solicitud de dossier ' . $ref . ' · ' . $name,
+			'body'      => $body,
+			'headers'   => $headers,
+			'back'      => get_permalink( $asset ),
+			'log_id'    => ( $log_id && ! is_wp_error( $log_id ) ) ? $log_id : 0,
+		)
+	);
 
 	set_transient( $key, $count + 1, HOUR_IN_SECONDS );
-	nexxus_dossier_redirect( $sent ? 'ok' : 'fallo', $post_id );
+	nexxus_dossier_redirect( $status, $post_id );
 }
 add_action( 'admin_post_nopriv_nexxus_dossier', 'nexxus_handle_dossier' );
 add_action( 'admin_post_nexxus_dossier', 'nexxus_handle_dossier' );
@@ -563,6 +579,7 @@ function nexxus_dossier_notice( $context = 'dossier' ) {
 		'limite' => array( 'ko', 'Ha alcanzado el máximo de envíos por hora. Puede llamarnos directamente.' ),
 		'fallo'  => array( 'ko', 'No hemos podido enviar su solicitud. Por favor, llámenos o escríbanos directamente.' ),
 	);
+	$messages += nexxus_guard_messages();
 	if ( 'club' === $context ) {
 		$messages['ok']    = array( 'ok', 'Gracias. Hemos recibido su solicitud. Validaremos su perfil y le enviaremos las condiciones de la operación por correo.' );
 		$messages['error'] = array( 'ko', 'Revise el formulario: nombre, correo, la lectura del aviso de riesgo y la aceptación de privacidad son obligatorios.' );
