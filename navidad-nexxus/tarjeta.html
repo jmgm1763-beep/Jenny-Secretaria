@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>NEXXUS — Felices Fiestas 2026</title>
+<!-- Identidad corporativa: Manual_Identidad_NEXXUS_v1 (versión plana).
+     Paleta: Azul NEXXUS #061D38 · Azul profundo #031329 · Azul tecnológico #00AEEF · Plata #C0C6D4 · Blanco #FFFFFF
+     Tipografía: Montserrat (Bold/ExtraBold titulares, Medium subtítulos, Regular texto). Sin degradados, sombras ni brillos. -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#061D38;--deep:#031329;--tech:#00AEEF;--silver:#C0C6D4;--white:#FFFFFF;}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:#000}
+.card{position:relative;overflow:hidden;background:var(--navy);color:var(--white);font-family:'Montserrat',sans-serif}
+.bar{position:absolute;top:0;height:12px;background:var(--tech)}
+.panel{position:absolute;background:var(--deep)}
+.snow{position:absolute;inset:0;pointer-events:none}
+.layer{position:relative;z-index:1}
+.layer>*,.txt>*{flex-shrink:0}
+
+/* Logotipo NEXXUS (réplica del logotipo horizontal negativo) */
+.logo{display:inline-flex;align-items:flex-end;font-weight:700;color:var(--white);line-height:1;letter-spacing:.02em}
+.logo svg{display:block;margin:0 .04em}
+
+.kicker{font-weight:500;text-transform:uppercase;color:var(--silver);letter-spacing:.32em}
+h1{font-weight:800;line-height:1;letter-spacing:-.01em}
+h1 span{color:var(--tech)}
+.rule{height:3px;background:var(--tech)}
+.msg{font-weight:400;color:var(--silver);line-height:1.5}
+.wish{font-weight:500;text-transform:uppercase;letter-spacing:.22em;color:var(--white);white-space:nowrap}
+.wish i{font-style:normal;color:var(--tech);margin:0 .35em}
+.year{font-weight:700;text-transform:uppercase;letter-spacing:.3em;color:var(--tech)}
+.sign b{display:block;font-weight:700;color:var(--white)}
+.sign .role{display:block;font-weight:500;text-transform:uppercase;letter-spacing:.28em;color:var(--silver)}
+.sign .role em{font-style:normal;color:var(--tech)}
+.sign .contact{display:block;font-weight:400;color:var(--white);letter-spacing:.04em}
+svg.tree{display:block;overflow:visible}
+
+/* ── CUADRADO 1080 ── */
+.sq{width:1080px;height:1080px}
+.sq .bar{left:90px;width:150px}
+.sq .layer{height:100%;display:flex;flex-direction:column;align-items:center;text-align:center;padding:92px 90px 78px}
+.sq .logo{font-size:60px}
+.sq .tree{width:250px;height:292px;margin-top:40px}
+.sq .kicker{font-size:14px;margin-top:34px}
+.sq h1{font-size:86px;margin-top:12px}
+.sq .rule{width:90px;margin:24px auto}
+.sq .msg{font-size:22px;max-width:860px}
+.sq .wish{font-size:14px;margin-top:20px}.sq .year{font-size:13px;margin-top:10px}
+.sq .sign{margin-top:auto}.sq .sign b{font-size:26px}.sq .sign .role{font-size:12px;margin-top:8px}.sq .sign .contact{font-size:16px;margin-top:8px}
+
+/* ── STORIES 1080x1920 ── */
+.st{width:1080px;height:1920px}
+.st .bar{left:100px;width:180px}
+.st .layer{height:100%;display:flex;flex-direction:column;align-items:center;text-align:center;padding:170px 100px 150px}
+.st .logo{font-size:84px}
+.st .tree{width:440px;height:514px;margin-top:120px}
+.st .kicker{font-size:20px;margin-top:80px}
+.st h1{font-size:112px;margin-top:20px;white-space:nowrap}
+.st .rule{width:120px;margin:46px auto}
+.st .msg{font-size:34px;max-width:860px}
+.st .wish{font-size:19px;margin-top:44px}.st .year{font-size:18px;margin-top:14px}
+.st .sign{margin-top:auto}.st .sign b{font-size:38px}.st .sign .role{font-size:16px;margin-top:12px}.st .sign .contact{font-size:22px;margin-top:12px}
+
+/* ── HORIZONTAL 1200x630 (email / LinkedIn) ── */
+.ls{width:1200px;height:630px}
+.ls .bar{left:70px;width:140px}
+.ls .panel{left:0;top:0;bottom:0;width:430px}
+.ls .layer{height:100%;display:grid;grid-template-columns:430px 1fr;align-items:center}
+.ls .tree{width:290px;height:340px;margin:0 auto}
+.ls .txt{padding:0 80px 0 70px}
+.ls .logo{font-size:40px}
+.ls .kicker{font-size:12px;margin-top:34px}
+.ls h1{font-size:72px;margin-top:10px}
+.ls .rule{width:70px;margin:22px 0}
+.ls .msg{font-size:19px;max-width:600px}
+.ls .wish{font-size:12px;margin-top:16px}.ls .year{font-size:11px;margin-top:8px}
+.ls .sign{margin-top:28px}.ls .sign b{font-size:20px}.ls .sign .role{font-size:10px;margin-top:6px}.ls .sign .contact{font-size:13px;margin-top:6px}
+</style>
+</head>
+<body>
+<div id="card" class="card sq">
+  <div class="panel"></div>
+  <svg class="snow" id="snow"></svg>
+  <div class="bar"></div>
+  <div class="layer" id="layer"></div>
+</div>
+
+<template id="logoTpl">
+  <span class="logo">NE<svg viewBox="0 0 132 132" style="height:.86em;width:.86em;margin-bottom:.02em"><path d="M0 0 H42 L132 132 H90 Z" fill="#C0C6D4"/><path d="M90 0 H132 L42 132 H0 Z" fill="#00AEEF"/></svg>XUS</span>
+</template>
+
+<script>
+const fmt=new URLSearchParams(location.search).get('f')||'sq';
+const card=document.getElementById('card');card.className='card '+fmt;
+const logo=document.getElementById('logoTpl').innerHTML;
+const text=`
+  <div class="kicker">Navidad 2026</div>
+  <h1>Happy <span>Holidays</span></h1>
+  <div class="rule"></div>
+  <p class="msg">Gracias por construir este año con nosotros. Que el nuevo año llegue con estructuras sólidas, proyectos eficientes y nuevos retos compartidos.</p>
+  <p class="wish">Feliz Navidad <i>·</i> Bon Nadal <i>·</i> Merry Christmas</p>
+  <p class="year">Próspero 2027</p>
+  <div class="sign"><b>Josep M. González</b><span class="role">Consultor Inmobiliario · <em>NEXXUS Advisor</em></span><span class="contact">+34 696 94 55 85 &nbsp;·&nbsp; nexxusadvisor.com</span></div>`;
+const tree='<svg class="tree" id="tree" viewBox="0 0 300 360"></svg>';
+document.getElementById('layer').innerHTML = fmt==='ls'
+  ? tree+'<div class="txt">'+logo+text+'</div>'
+  : logo+tree+text;
+
+// Árbol = cercha de steel frame, acabado plano (sin brillos). Remate: isotipo X sin alterar.
+const NS='http://www.w3.org/2000/svg',t=document.getElementById('tree');
+const el=(n,a)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);t.appendChild(e);return e};
+const apex=[150,58],L=6,baseY=318,hw=128,pts=[];
+for(let i=0;i<=L;i++){const y=apex[1]+(baseY-apex[1])*i/L,w=hw*i/L;pts.push([[150-w,y],[150+w,y]]);}
+const line=(a,b,c,w,o)=>el('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:c,'stroke-width':w,'stroke-opacity':o,'stroke-linecap':'round'});
+for(let i=1;i<=L;i++){const[a,b]=pts[i];line(a,b,'#C0C6D4',1.6,.85);
+  const n=i+1;for(let k=0;k<n;k++){const x=a[0]+(b[0]-a[0])*k/(n-1);
+    const up=pts[i-1],m=i-1;const xu=m===0?150:up[0][0]+(up[1][0]-up[0][0])*Math.min(k,m)/Math.max(m,1);
+    line([x,a[1]],[xu,up[0][1]],'#C0C6D4',1,.4);}}
+line(apex,pts[L][0],'#FFFFFF',2,1);line(apex,pts[L][1],'#FFFFFF',2,1);
+el('rect',{x:141,y:baseY,width:18,height:26,fill:'none',stroke:'#C0C6D4','stroke-width':1.6});
+el('line',{x1:108,y1:baseY+26,x2:192,y2:baseY+26,stroke:'#C0C6D4','stroke-width':1.6});
+let s=7;const rnd=()=>(s=(s*9301+49297)%233280)/233280;
+for(let i=1;i<=L;i++){const[a,b]=pts[i],n=i+1;for(let k=0;k<n;k++){const x=a[0]+(b[0]-a[0])*k/(n-1);
+  const acc=rnd()>.55;el('circle',{cx:x,cy:a[1],r:acc?4.2:2.4,fill:acc?'#00AEEF':'#FFFFFF'});}}
+// Isotipo NEXXUS como estrella (proporciones y colores originales)
+const g=el('g',{transform:`translate(${150-26},${apex[1]-58}) scale(${52/132})`});
+g.innerHTML='<path d="M0 0 H42 L132 132 H90 Z" fill="#C0C6D4"/><path d="M90 0 H132 L42 132 H0 Z" fill="#00AEEF"/>';
+
+// Nieve: puntos planos plata, muy sutiles
+const sn=document.getElementById('snow'),W=card.offsetWidth,H=card.offsetHeight;sn.setAttribute('viewBox',`0 0 ${W} ${H}`);
+for(let i=0;i<Math.round(W*H/11000);i++){const c=document.createElementNS(NS,'circle');c.setAttribute('cx',rnd()*W);c.setAttribute('cy',rnd()*H);c.setAttribute('r',(rnd()*1.5+.6).toFixed(2));c.setAttribute('fill','#C0C6D4');c.setAttribute('opacity',(rnd()*.25+.08).toFixed(2));sn.appendChild(c);}
+</script>
+</body>
+</html>
