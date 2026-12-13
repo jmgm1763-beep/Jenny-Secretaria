@@ -52,3 +52,50 @@ Felices Fiestas ✨ Gracias por construir este año con nosotros. Os deseamos un
 
 **WhatsApp (mensaje corto)**
 Feliz Navidad y próspero 2027. Gracias por tu confianza este año. Un abrazo, Josep M. González — NEXXUS Advisor
+
+---
+
+## Versiones en catalán e inglés
+
+La imagen incluye el saludo en tres idiomas: **Feliz Navidad · Bon Nadal · Merry Christmas**.
+
+**Email en catalán**
+Asunto: Bones Festes de part de NEXXUS
+
+Benvolgut/da [Nom]:
+
+En tancar el 2026 volem agrair-li la seva confiança i que hagi format part d'un any de creixement per a NEXXUS. Continuem apostant per una manera de construir més ràpida, eficient i sostenible, amb el sistema Steel Frame i la rehabilitació industrialitzada d'edificis. El 2027 esperem continuar compartint amb vostè nous projectes i reptes.
+
+Li desitgem un Bon Nadal i un pròsper Any Nou, en companyia dels seus.
+
+Cordialment,
+**Josep M. González**
+Consultor Immobiliari · NEXXUS Advisor
++34 696 94 55 85 · nexxusadvisor.com
+
+**Email en inglés**
+Subject: Season's Greetings from NEXXUS
+
+Dear [Name],
+
+As 2026 comes to a close, we would like to thank you for your trust and for being part of a year of growth for NEXXUS. We remain committed to a faster, more efficient and sustainable way of building, through Steel Frame construction and industrialised building refurbishment. We look forward to sharing new projects and challenges with you in 2027.
+
+Wishing you a Merry Christmas and a prosperous New Year.
+
+Kind regards,
+**Josep M. González**
+Real Estate Consultant · NEXXUS Advisor
++34 696 94 55 85 · nexxusadvisor.com
+
+**LinkedIn (trilingüe)**
+Feliz Navidad y próspero 2027. Gracias por construir este año con nosotros.
+Bon Nadal i feliç 2027. Gràcies per construir aquest any amb nosaltres.
+Merry Christmas and a prosperous 2027. Thank you for building with us this year.
+Josep M. González · NEXXUS Advisor · +34 696 94 55 85
+#FelizNavidad #BonNadal #MerryChristmas #SteelFrame #ConstrucciónIndustrializada #NEXXUS
+
+**WhatsApp (catalán)**
+Bon Nadal i feliç 2027. Gràcies per la teva confiança aquest any. Una abraçada, Josep M. González — NEXXUS Advisor
+
+**WhatsApp (inglés)**
+Merry Christmas and a happy 2027. Thank you for your trust this year. Best wishes, Josep M. González — NEXXUS Advisor

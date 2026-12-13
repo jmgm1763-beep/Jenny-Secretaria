@@ -27,7 +27,9 @@ h1{font-weight:800;line-height:1;letter-spacing:-.01em}
 h1 span{color:var(--tech)}
 .rule{height:3px;background:var(--tech)}
 .msg{font-weight:400;color:var(--silver);line-height:1.5}
-.wish{font-weight:500;text-transform:uppercase;letter-spacing:.3em;color:var(--white)}
+.wish{font-weight:500;text-transform:uppercase;letter-spacing:.22em;color:var(--white);white-space:nowrap}
+.wish i{font-style:normal;color:var(--tech);margin:0 .35em}
+.year{font-weight:700;text-transform:uppercase;letter-spacing:.3em;color:var(--tech)}
 .sign b{display:block;font-weight:700;color:var(--white)}
 .sign .role{display:block;font-weight:500;text-transform:uppercase;letter-spacing:.28em;color:var(--silver)}
 .sign .role em{font-style:normal;color:var(--tech)}
@@ -44,7 +46,7 @@ svg.tree{display:block;overflow:visible}
 .sq h1{font-size:86px;margin-top:12px}
 .sq .rule{width:90px;margin:24px auto}
 .sq .msg{font-size:22px;max-width:860px}
-.sq .wish{font-size:14px;margin-top:20px}
+.sq .wish{font-size:14px;margin-top:20px}.sq .year{font-size:13px;margin-top:10px}
 .sq .sign{margin-top:auto}.sq .sign b{font-size:26px}.sq .sign .role{font-size:12px;margin-top:8px}.sq .sign .contact{font-size:16px;margin-top:8px}
 
 /* ── STORIES 1080x1920 ── */
@@ -57,7 +59,7 @@ svg.tree{display:block;overflow:visible}
 .st h1{font-size:112px;margin-top:20px;white-space:nowrap}
 .st .rule{width:120px;margin:46px auto}
 .st .msg{font-size:34px;max-width:860px}
-.st .wish{font-size:20px;margin-top:44px}
+.st .wish{font-size:19px;margin-top:44px}.st .year{font-size:18px;margin-top:14px}
 .st .sign{margin-top:auto}.st .sign b{font-size:38px}.st .sign .role{font-size:16px;margin-top:12px}.st .sign .contact{font-size:22px;margin-top:12px}
 
 /* ── HORIZONTAL 1200x630 (email / LinkedIn) ── */
@@ -72,7 +74,7 @@ svg.tree{display:block;overflow:visible}
 .ls h1{font-size:72px;margin-top:10px}
 .ls .rule{width:70px;margin:22px 0}
 .ls .msg{font-size:19px;max-width:600px}
-.ls .wish{font-size:12px;margin-top:16px}
+.ls .wish{font-size:12px;margin-top:16px}.ls .year{font-size:11px;margin-top:8px}
 .ls .sign{margin-top:28px}.ls .sign b{font-size:20px}.ls .sign .role{font-size:10px;margin-top:6px}.ls .sign .contact{font-size:13px;margin-top:6px}
 </style>
 </head>
@@ -97,7 +99,8 @@ const text=`
   <h1>Felices <span>Fiestas</span></h1>
   <div class="rule"></div>
   <p class="msg">Gracias por construir este año con nosotros. Que el nuevo año llegue con estructuras sólidas, proyectos eficientes y nuevos retos compartidos.</p>
-  <p class="wish">Feliz Navidad &nbsp;·&nbsp; Próspero 2027</p>
+  <p class="wish">Feliz Navidad <i>·</i> Bon Nadal <i>·</i> Merry Christmas</p>
+  <p class="year">Próspero 2027</p>
   <div class="sign"><b>Josep M. González</b><span class="role">Consultor Inmobiliario · <em>NEXXUS Advisor</em></span><span class="contact">+34 696 94 55 85 &nbsp;·&nbsp; nexxusadvisor.com</span></div>`;
 const tree='<svg class="tree" id="tree" viewBox="0 0 300 360"></svg>';
 document.getElementById('layer').innerHTML = fmt==='ls'
