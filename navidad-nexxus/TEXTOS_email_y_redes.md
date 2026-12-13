@@ -25,7 +25,7 @@ Se recomienda poner a los destinatarios en **CCO** para proteger sus direcciones
 
 Estimados clientes, colaboradores y amigos:
 
-Al cerrar 2026 queremos darles las gracias por su confianza y por formar parte de un año de crecimiento para NEXXUS. Seguimos apostando por una forma de construir más rápida, eficiente y sostenible, con el sistema Steel Frame y la rehabilitación industrializada de edificios.
+Al cerrar 2026 queremos darles las gracias por su confianza y por formar parte de un año de crecimiento para NEXXUS. Seguimos apostando por nuestro ecosistema de partners especializados en real estate y construcción industrializada.
 
 Les deseamos una Feliz Navidad y un próspero 2027, en compañía de los suyos.
 
@@ -54,7 +54,7 @@ Estimado/a [Nombre]:
 
 Al cerrar 2026 queremos darle las gracias por su confianza y por formar parte de un año de crecimiento para NEXXUS.
 
-Seguimos apostando por una forma de construir más rápida, eficiente y sostenible, con el sistema Steel Frame y la rehabilitación industrializada de edificios. En 2027 esperamos seguir compartiendo con usted nuevos proyectos y retos.
+Seguimos apostando por nuestro ecosistema de partners especializados en real estate y construcción industrializada. En 2027 esperamos seguir compartiendo con usted nuevos proyectos y retos.
 
 Le deseamos una Feliz Navidad y un próspero Año Nuevo, en compañía de los suyos.
 
@@ -93,7 +93,7 @@ Asunto: Bones Festes de part de NEXXUS
 
 Benvolgut/da [Nom]:
 
-En tancar el 2026 volem agrair-li la seva confiança i que hagi format part d'un any de creixement per a NEXXUS. Continuem apostant per una manera de construir més ràpida, eficient i sostenible, amb el sistema Steel Frame i la rehabilitació industrialitzada d'edificis. El 2027 esperem continuar compartint amb vostè nous projectes i reptes.
+En tancar el 2026 volem agrair-li la seva confiança i que hagi format part d'un any de creixement per a NEXXUS. Continuem apostant pel nostre ecosistema de partners especialitzats en real estate i construcció industrialitzada. El 2027 esperem continuar compartint amb vostè nous projectes i reptes.
 
 Li desitgem un Bon Nadal i un pròsper Any Nou, en companyia dels seus.
 
@@ -107,7 +107,7 @@ Subject: Season's Greetings from NEXXUS
 
 Dear [Name],
 
-As 2026 comes to a close, we would like to thank you for your trust and for being part of a year of growth for NEXXUS. We remain committed to a faster, more efficient and sustainable way of building, through Steel Frame construction and industrialised building refurbishment. We look forward to sharing new projects and challenges with you in 2027.
+As 2026 comes to a close, we would like to thank you for your trust and for being part of a year of growth for NEXXUS. We remain committed to our ecosystem of partners specialised in real estate and industrialised construction. We look forward to sharing new projects and challenges with you in 2027.
 
 Wishing you a Merry Christmas and a prosperous New Year.
 
