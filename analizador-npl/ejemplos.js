@@ -1,0 +1,10 @@
+/* Cartera ficticia de demostración. Se sustituye al cargar un archivo. */
+(function(root){const E=[
+{ref:'EJ-01',oper:'NPL',tipo:'vivienda',municipio:'Sabadell',provincia:'Barcelona',m2:82,valor:205000,valorSubasta:198000,deuda:231000,principal:172000,responsabilidad:240000,rango:1,cargas:0,fase:'subasta',ocupacion:'vacio',habitual:'no',vulnerable:'no',estado:'bueno',precioPedido:98000},
+{ref:'EJ-02',oper:'NPL',tipo:'local',municipio:'Valencia',provincia:'Valencia',m2:140,valor:236000,valorSubasta:260000,deuda:310000,principal:255000,responsabilidad:330000,rango:1,cargas:0,fase:'certificacion',ocupacion:'vacio',estado:'bueno',precioPedido:92000},
+{ref:'EJ-03',oper:'NPL',tipo:'vivienda',municipio:'Móstoles',provincia:'Madrid',m2:74,valor:212000,valorSubasta:190000,deuda:168000,principal:139000,responsabilidad:205000,rango:1,cargas:0,fase:'demanda',ocupacion:'deudor',habitual:'si',vulnerable:'no',estado:'bueno',precioPedido:104000},
+{ref:'EJ-04',oper:'REO',tipo:'nave',municipio:'Illescas',provincia:'Toledo',m2:620,valor:298000,cargas:0,ocupacion:'vacio',estado:'bueno',precioPedido:205000},
+{ref:'EJ-05',oper:'CDR',tipo:'vivienda',municipio:'Reus',provincia:'Tarragona',m2:91,valor:142000,valorSubasta:150000,cargas:0,ocupacion:'okupa',habitual:'no',vulnerable:'no',estado:'reformar',precioPedido:58000},
+{ref:'EJ-06',oper:'NPL',tipo:'vivienda',municipio:'Dos Hermanas',provincia:'Sevilla',m2:88,valor:139000,valorSubasta:151000,deuda:176000,principal:141000,responsabilidad:180000,rango:1,cargas:0,fase:'demanda',ocupacion:'deudor',habitual:'si',vulnerable:'si',estado:'bueno',precioPedido:61000},
+{ref:'EJ-07',oper:'NPL',tipo:'vivienda',municipio:'Torrevieja',provincia:'Alicante',m2:70,valor:148000,valorSubasta:140000,deuda:64000,principal:52000,responsabilidad:75000,rango:2,cargas:89000,fase:'sin_iniciar',ocupacion:'deudor',habitual:'no',vulnerable:'no',estado:'bueno',precioPedido:21000}
+];if(typeof module!=='undefined'&&module.exports)module.exports=E;else root.Ejemplos=E;})(typeof self!=='undefined'?self:this);
